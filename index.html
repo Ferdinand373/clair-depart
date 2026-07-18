@@ -425,7 +425,7 @@ const templates = [
 ];
 
 let state = loadState();
-let viewOnlyRemaining = true;
+let viewOnlyRemaining = false;
 let editListMode = false;
 let openCats = new Set();
 
@@ -904,7 +904,7 @@ function renderHome(){
 }
 function templateCardHTML(t){return `<div class="card template"><div class="icon">${t.icon}</div><div class="template-main"><h4>${escapeHTML(t.name)}</h4><div class="mini">${escapeHTML(t.description)}</div><div class="badges"><span class="badge">simple</span><span class="badge">réutilisable</span></div></div><button class="btn small" onclick="createDeparture('${t.id}')">Créer</button></div>`;}
 function remainingItems(dep){return visiblePreparationCategories(dep).flatMap(c=>c.items.filter(i=>!i.done).map(i=>({cat:c.name,text:i.text,catId:c.id,itemId:i.id})))}
-function showRemaining(){viewOnlyRemaining=true; showScreen('prepare');}
+function showRemaining(){viewOnlyRemaining=false; showScreen('prepare');}
 function timelineHTML(dep,compact=false){
   const entries=Object.entries(dep.planning || {});
   const shown=compact?entries.slice(-2):entries;
@@ -1065,7 +1065,7 @@ function renderModels(){
   const deps = state.departures;
   document.getElementById('departuresList').innerHTML = deps.length ? deps.map(dep=>{const s=stats(dep);const active=dep.id===state.activeId;return `<div class="card departure"><div class="icon">${escapeHTML(dep.icon||'🧭')}</div><div class="departure-main"><h4>${escapeHTML(dep.title)}</h4><div class="mini">${escapeHTML(dep.origin||'Départ')} → ${escapeHTML(dep.destination||'Destination')}<br>${dateRange(dep)}</div><div class="badges"><span class="badge">${s.pct}%</span>${active?'<span class="badge">ouvert</span>':''}</div></div><div class="row">${active?'<button class="btn small secondary" onclick="showScreen(\'home\')">Retour</button>':`<button class="btn small" onclick="selectDeparture('${dep.id}')">Ouvrir</button>`}<button class="btn small ghost" onclick="deleteDeparture('${dep.id}')">×</button></div></div>`}).join('') : '<div class="empty">Aucun départ enregistré.</div>';
 }
-function createDeparture(tid){const dep=makeDepartureFromTemplate(templateById(tid)); normalizeDeparture(dep); state.departures.unshift(dep); state.activeId=dep.id; saveState(); viewOnlyRemaining=true; editListMode=false; openCats=new Set(); renderAll(); showScreen('home'); toast('Départ créé');}
+function createDeparture(tid){const dep=makeDepartureFromTemplate(templateById(tid)); normalizeDeparture(dep); state.departures.unshift(dep); state.activeId=dep.id; saveState(); viewOnlyRemaining=false; editListMode=false; openCats=new Set(); renderAll(); showScreen('home'); toast('Départ créé');}
 function selectDeparture(id){state.activeId=id; saveState(); renderAll(); showScreen('home');}
 function deleteDeparture(id){if(!confirm('Supprimer ce départ ?')) return; state.departures=state.departures.filter(d=>d.id!==id); if(state.activeId===id) state.activeId=state.departures[0]?.id || null; saveState(); renderAll();}
 function resetApp(){if(!confirm('Effacer tous les départs ?')) return; state={departures:[],activeId:null}; saveState(); renderAll(); showScreen('home');}
