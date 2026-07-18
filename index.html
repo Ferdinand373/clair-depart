@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f7f4" />
+  <title>Clair Départ V4.5.2 Stabilisée</title>
+  <style>
+    :root{
+      --bg:#f3f7f4;
+      --bg2:#edf2ee;
+      --paper:#fffef9;
+      --card:rgba(255,254,249,.86);
+      --ink:#17252b;
+      --soft:#55666a;
+      --muted:#7b8a8d;
+      --line:#dde8e3;
+      --accent:#173f4f;
+      --accent2:#6f958b;
+      --sand:#dfcfb7;
+      --sand2:#f5ead9;
+      --ok:#2e6b59;
+      --warn:#aa7a2d;
+      --danger:#b6544c;
+      --shadow:0 20px 54px rgba(23,63,79,.11);
+      --radius:24px;
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 12% -8%, rgba(111,149,139,.22), transparent 34%),
+        radial-gradient(circle at 95% 8%, rgba(223,207,183,.45), transparent 31%),
+        linear-gradient(180deg,#f7faf7 0%,#edf4f0 52%,#f7f0e5 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,textarea,select{font:inherit}
+    button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    input,textarea,select{
+      width:100%;border:1px solid var(--line);background:rgba(255,254,249,.92);color:var(--ink);
+      border-radius:16px;padding:13px 14px;outline:none;
+    }
+    textarea{min-height:80px;resize:vertical;line-height:1.35}
+    label{display:block;margin:0 0 7px 2px;font-size:12px;font-weight:850;color:var(--soft);letter-spacing:.01em}
+    .app{max-width:840px;min-height:100%;margin:0 auto;padding:16px 14px calc(98px + var(--safe-bottom))}
+    .top{position:sticky;top:0;z-index:20;padding:10px 0 12px;background:linear-gradient(180deg,rgba(247,250,247,.92),rgba(247,250,247,.72));backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand h1{font-size:28px;letter-spacing:-.04em;margin:0}
+    .brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
+    .status-pill{border:1px solid var(--line);background:rgba(255,254,249,.78);color:var(--accent);border-radius:999px;padding:8px 10px;font-size:12px;font-weight:900;white-space:nowrap}
+    .screen{display:none;animation:show .18s ease}
+    .screen.active{display:block}
+    @keyframes show{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+    main{margin-top:8px}
+    .hero{
+      background:linear-gradient(140deg,rgba(255,254,249,.94),rgba(241,248,244,.9));
+      border:1px solid rgba(255,255,255,.82);border-radius:32px;box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden;
+    }
+    .hero:after{content:"";position:absolute;right:-42px;top:-42px;width:150px;height:150px;background:radial-gradient(circle,rgba(23,63,79,.13),transparent 67%);border-radius:50%;pointer-events:none}
+    .hero-line{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;position:relative;z-index:1}
+    .hero h2{font-size:22px;line-height:1.08;letter-spacing:-.035em;margin:0 0 6px}
+    .meta{font-size:13px;color:var(--soft);line-height:1.4}
+    .big-icon{width:48px;height:48px;border-radius:18px;display:grid;place-items:center;font-size:26px;background:#e7f0ec;flex:0 0 auto}
+    .progress{margin-top:15px;position:relative;z-index:1}
+    .bar{height:12px;border-radius:999px;background:#d9e6e1;overflow:hidden}
+    .fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.28s ease}
+    .progress-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--soft);font-weight:900}
+    .actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px;position:relative;z-index:1}
+    @media(min-width:560px){.actions{grid-template-columns:1fr 1fr}.actions.three{grid-template-columns:repeat(3,1fr)}}
+    .btn{border-radius:17px;min-height:46px;padding:12px 14px;background:var(--accent);color:#fff;font-weight:950;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 10px 22px rgba(23,63,79,.18)}
+    .btn.secondary{background:rgba(255,254,249,.78);color:var(--accent);border:1px solid var(--line);box-shadow:none}
+    .btn.sage{background:var(--accent2)}
+    .btn.sand{background:var(--sand);color:#4c3b27;box-shadow:none}
+    .btn.danger{background:var(--danger)}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);box-shadow:none}
+    .btn.small{min-height:36px;border-radius:14px;padding:8px 10px;font-size:13px}
+    .btn.full{width:100%}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:var(--radius);box-shadow:0 12px 30px rgba(23,63,79,.07);padding:15px}
+    .card h3{font-size:18px;margin:0 0 9px;letter-spacing:-.02em}
+    .sub{font-size:13px;color:var(--muted);line-height:1.4;margin:-3px 0 12px}
+    .section-title{font-size:19px;margin:18px 2px 10px;letter-spacing:-.025em}
+    .empty{border:1px dashed var(--line);background:rgba(255,254,249,.55);border-radius:22px;padding:18px;text-align:center;color:var(--muted);line-height:1.4}
+    .notice{background:rgba(231,240,236,.8);border:1px solid #d4e3dd;border-radius:21px;padding:13px 14px;color:#244851;font-size:13px;line-height:1.4}
+    .mini{font-size:12px;color:var(--muted);line-height:1.35}
+    .row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row.nowrap{flex-wrap:nowrap}.right{margin-left:auto}
+    .field-grid{display:grid;grid-template-columns:1fr;gap:11px}@media(min-width:650px){.field-grid.two{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+    .seg{display:flex;gap:8px;overflow:auto;padding:2px 0 7px;margin-bottom:8px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:rgba(255,254,249,.8);border-radius:999px;padding:9px 12px;color:var(--soft);font-size:13px;font-weight:900}
+    .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .template,.departure{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+    .template-main,.departure-main{min-width:0}.template h4,.departure h4{margin:0 0 4px;font-size:16px}.template .icon,.departure .icon{width:42px;height:42px;border-radius:16px;background:#e7f0ec;display:grid;place-items:center;font-size:23px;flex:0 0 auto}
+    .badges{margin-top:8px}.badge{display:inline-flex;align-items:center;border-radius:999px;background:#f3eadc;color:#695642;padding:5px 8px;margin:2px 4px 0 0;font-size:11px;font-weight:900}
+    details.category{background:var(--card);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:0 10px 24px rgba(23,63,79,.055);margin-bottom:10px;overflow:hidden}
+    details.category[open] summary{border-bottom:1px solid var(--line)}
+    summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}summary::-webkit-details-marker{display:none}
+    .cat-title{font-weight:950;letter-spacing:-.01em}.cat-count{font-size:12px;font-weight:900;color:var(--soft);margin-left:auto}.chev{font-size:16px;color:var(--muted)}details[open] .chev{transform:rotate(90deg)}
+    .cat-icon{width:29px;height:29px;border-radius:11px;background:#edf4f1;display:grid;place-items:center;flex:0 0 auto;font-size:15px}
+    .category-ready{display:flex;justify-content:flex-end;margin-top:10px}.category-ready .btn{min-height:38px;font-size:12px}
+    .list-note{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+    .cat-body{padding:10px 12px 12px}
+    .checklist{display:grid;gap:7px}
+    .check-item{display:flex;align-items:center;gap:10px;background:rgba(255,254,249,.9);border:1px solid #eee7dc;border-radius:16px;padding:10px 10px;min-height:44px}
+    .check-item input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);padding:0;flex:0 0 auto}
+    .check-item span{font-size:15px;line-height:1.25;flex:1}.check-item.done span{text-decoration:line-through;color:#a39991}.del{background:transparent;color:var(--danger);font-weight:950;box-shadow:none;padding:3px 6px}
+    .add-line{display:flex;gap:8px;margin-top:9px}.add-line input{min-height:42px;padding:10px 12px;border-radius:15px}.add-line .btn{flex:0 0 auto}
+    .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 9px}.remain-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .timeline{display:grid;gap:9px}.time{display:flex;gap:11px;background:rgba(255,254,249,.9);border:1px solid var(--line);border-radius:18px;padding:12px}.dot{width:38px;height:38px;border-radius:14px;background:#e7f0ec;color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:950;flex:0 0 auto}.time h4{margin:0 0 4px}.time ul{margin:6px 0 0;padding-left:18px;color:var(--soft);font-size:13px;line-height:1.42}
+    .contact-card h4{margin:0 0 4px}.contact-card p{margin:3px 0;color:var(--soft);font-size:13px;line-height:1.35;white-space:pre-wrap}.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .quick-list{display:grid;gap:7px;margin-top:10px}.quick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,254,249,.78);border:1px solid var(--line);border-radius:16px;padding:10px 12px}.quick-row strong{font-size:14px}.quick-row span{font-size:12px;color:var(--muted);font-weight:850}
+    .tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(840px,100%);z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:9px 8px calc(9px + var(--safe-bottom));background:rgba(250,252,249,.9);border-top:1px solid rgba(221,232,227,.95);backdrop-filter:blur(22px)}
+    .tab{border-radius:18px;padding:8px 4px 7px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:900;min-width:0}.tab span{font-size:19px;line-height:1}.tab.active{background:#e4eeea;color:var(--accent)}
+    .modal{position:fixed;inset:0;background:rgba(16,32,38,.38);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:14px}.modal.show{display:flex}.sheet{width:min(840px,100%);max-height:88vh;overflow:auto;background:#fffef9;border-radius:30px 30px 24px 24px;padding:16px;box-shadow:0 28px 80px rgba(0,0,0,.25)}.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}.sheet h2{margin:0;font-size:22px;letter-spacing:-.03em}.close{background:#eef4f1;color:var(--accent);border-radius:14px;width:40px;height:40px;font-size:20px;font-weight:900}
+    .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(18px);background:#17323b;color:#fff;border-radius:999px;padding:11px 15px;font-size:13px;font-weight:900;opacity:0;pointer-events:none;transition:.22s;z-index:90;max-width:92%;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .trip-summary{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}@media(min-width:620px){.trip-summary{grid-template-columns:1fr auto 1fr}}
+    .trip-point{background:rgba(255,254,249,.88);border:1px solid var(--line);border-radius:20px;padding:13px}.trip-point strong{display:block;font-size:15px;margin-bottom:4px}.trip-arrow{display:grid;place-items:center;color:var(--accent);font-size:24px;font-weight:950}
+    .trip-count{display:inline-flex;align-items:center;gap:7px;background:#e7f0ec;color:var(--accent);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:950;margin-top:10px}
+    .stage-card{background:var(--card);border:1px solid rgba(255,255,255,.82);border-radius:24px;box-shadow:0 11px 26px rgba(23,63,79,.06);padding:14px;margin-bottom:11px}
+    .stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}.stage-number{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:950}.stage-number span{width:34px;height:34px;border-radius:13px;background:#e7f0ec;color:var(--accent);display:grid;place-items:center;font-size:13px}.stage-controls{display:flex;gap:5px}.stage-controls button{width:34px;height:34px;border-radius:12px;background:rgba(255,254,249,.85);border:1px solid var(--line);color:var(--accent);font-weight:950}.stage-controls .remove{color:var(--danger)}
+    .route-line{display:grid;grid-template-columns:1fr;gap:9px}@media(min-width:650px){.route-line.two{grid-template-columns:1fr 1fr}.route-line.four{grid-template-columns:1fr .72fr 1fr .72fr}}
+    .route-preview{display:grid;gap:8px}.route-preview-item{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:17px;background:rgba(255,254,249,.82);border:1px solid var(--line)}.route-preview-item .step-dot{width:29px;height:29px;border-radius:11px;background:#e7f0ec;color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:950;flex:0 0 auto}.route-preview-item b{display:block;font-size:13px}.route-preview-item small{display:block;color:var(--muted);margin-top:3px;line-height:1.35}
+    .calendar-note{font-size:12px;color:var(--muted);line-height:1.4;margin-top:8px}
+    .hidden{display:none!important}
+
+    /* V4.0 — usage quotidien simplifié */
+    .brand-copy{min-width:0}.brand-copy p{max-width:34rem}.header-status{display:inline-flex;margin-top:7px;padding:5px 9px;border-radius:999px;background:rgba(231,240,236,.9);color:var(--accent);font-size:11px;font-weight:950}
+    .manage-button{width:58px;height:58px;border-radius:20px;background:rgba(255,254,249,.86);border:1px solid rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(23,63,79,.08);color:var(--accent);display:grid;place-items:center;align-content:center;gap:0;flex:0 0 auto}.manage-button span{font-size:20px;line-height:15px;letter-spacing:2px}.manage-button small{font-size:9px;font-weight:950;color:var(--muted)}
+    .tabs{grid-template-columns:repeat(4,1fr);padding-left:12px;padding-right:12px}.tab{font-size:12px}.tab span{width:24px;height:24px;border-radius:9px;display:grid;place-items:center;font-size:17px;font-weight:900}.tab.active span{background:rgba(255,255,255,.7)}
+    .hero{padding:20px}.hero h2{font-size:25px}.hero .meta{font-size:14px}.big-icon{width:52px;height:52px;border-radius:19px}
+    .home-path{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.path-step{position:relative;background:rgba(255,254,249,.7);border:1px solid rgba(221,232,227,.9);border-radius:17px;padding:10px 9px;text-align:center}.path-step b{display:block;font-size:12px}.path-step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.path-step.current{background:#e7f0ec;border-color:#cfe0d9}.path-step.done:after{content:'✓';position:absolute;right:6px;top:5px;font-size:10px;color:var(--ok);font-weight:950}
+    .focus-card{margin-top:12px;background:linear-gradient(140deg,#173f4f,#315f68);color:white;border-radius:26px;padding:17px;box-shadow:0 18px 40px rgba(23,63,79,.2)}.focus-card .eyebrow{color:rgba(255,255,255,.68)}.focus-card h3{font-size:20px;margin:5px 0 4px}.focus-card p{margin:0;color:rgba(255,255,255,.78);font-size:13px;line-height:1.4}.focus-card .btn{margin-top:13px;background:white;color:var(--accent);box-shadow:none;width:100%}
+    .eyebrow{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:950;color:var(--muted)}
+    .action-grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.action-grid{grid-template-columns:repeat(3,1fr)}}.action-tile{background:var(--card);border:1px solid rgba(255,255,255,.82);border-radius:22px;padding:15px;text-align:left;box-shadow:0 10px 25px rgba(23,63,79,.055);color:var(--ink)}.action-tile .tile-icon{width:38px;height:38px;border-radius:14px;background:#e7f0ec;display:grid;place-items:center;color:var(--accent);font-weight:950;margin-bottom:12px}.action-tile b{display:block;font-size:16px}.action-tile small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:4px}.action-tile .arrow{display:block;margin-top:12px;color:var(--accent);font-size:13px;font-weight:950}
+    .chat-card{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;margin-top:10px;padding:13px 14px;border-radius:22px;background:linear-gradient(135deg,rgba(23,63,79,.96),rgba(62,103,105,.94));color:#fff;box-shadow:0 14px 30px rgba(23,63,79,.16)}.chat-card .chat-mark{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:21px;font-weight:950}.chat-card b{display:block;font-size:15px}.chat-card small{display:block;margin-top:3px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.35}.chat-card button{min-height:40px;border-radius:14px;padding:9px 12px;background:#fff;color:var(--accent);font-weight:950}@media(max-width:460px){.chat-card{grid-template-columns:44px 1fr}.chat-card button{grid-column:1/-1;width:100%}}
+    .mini-card{background:rgba(255,254,249,.72);border:1px solid var(--line);border-radius:19px;padding:13px}.mini-card h3{font-size:16px;margin:0 0 8px}
+    .premium-details{background:var(--card);border:1px solid rgba(255,255,255,.82);border-radius:23px;box-shadow:0 10px 25px rgba(23,63,79,.055);margin-bottom:11px;overflow:hidden}.premium-details>summary{padding:15px 16px}.premium-details>summary span{font-weight:950;flex:1}.premium-details>summary small{color:var(--muted);font-size:11px}.premium-details>summary:before{content:'›';font-size:18px;color:var(--accent);font-weight:950}.premium-details[open]>summary:before{transform:rotate(90deg)}.premium-details[open]>summary{border-bottom:1px solid var(--line)}.details-content{padding:14px 15px 16px}
+    .journey-editor[open]{border-color:#cadcd5}.journey-editor .formatted-date{display:inline-flex;margin-top:6px;padding:4px 7px;border-radius:999px;background:#f0f5f2;color:var(--accent);font-size:11px;font-weight:900}
+    details.stage-card{padding:0;overflow:hidden}.stage-card>summary{padding:14px 15px}.stage-card>summary .stage-summary-main{flex:1;min-width:0}.stage-card>summary b{display:block;font-size:15px}.stage-card>summary small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}.stage-card>summary:before{content:''}.stage-card[open]>summary{border-bottom:1px solid var(--line)}.stage-body{padding:13px 14px 15px}.stage-tools{display:flex;gap:7px;justify-content:flex-end;margin-top:12px}.stage-tools button{min-height:36px;border-radius:13px;padding:7px 10px;background:#eef4f1;color:var(--accent);font-weight:900}.stage-tools .remove{background:#fff0ee;color:var(--danger)}
+    .list-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e5eeea;border-radius:18px;padding:5px;margin-top:14px}.list-switch button{min-height:41px;border-radius:14px;background:transparent;color:var(--soft);font-weight:950}.list-switch button.active{background:#fffef9;color:var(--accent);box-shadow:0 4px 12px rgba(23,63,79,.08)}
+    .equipment-choice{width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:rgba(255,254,249,.82);border-radius:20px;padding:12px;color:var(--ink)}.equipment-choice.active{border-color:rgba(46,107,89,.35);background:#edf6f1;box-shadow:0 8px 22px rgba(46,107,89,.08)}.equipment-choice .equipment-icon{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:#e7f0ec;font-size:23px}.equipment-choice b{display:block;font-size:15px}.equipment-choice small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.35}.equipment-choice .equipment-state{min-width:46px;padding:7px 9px;border-radius:999px;background:#e8eeeb;color:var(--soft);font-size:12px;font-weight:950;text-align:center}.equipment-choice.active .equipment-state{background:var(--ok);color:#fff}
+    .final-button{width:100%;margin:12px 0 2px;background:linear-gradient(135deg,#dfcfb7,#eadbc6);color:#4c3b27;box-shadow:none}
+    .edit-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:10px 12px;border-radius:17px;background:#f6eee4;color:#66523c;font-size:12px}.edit-strip b{font-size:13px}
+    .check-item{padding:11px 12px}.check-item span{font-size:15px}.check-item .del{display:none}.edit-mode .check-item .del{display:block}.edit-mode .add-line{display:flex}.category .add-line{display:none}
+    .info-quick{display:grid;grid-template-columns:1fr;gap:9px}@media(min-width:590px){.info-quick{grid-template-columns:1fr 1fr}}.info-quick a,.info-quick button{min-height:48px}
+    .manage-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;background:linear-gradient(140deg,rgba(255,254,249,.94),rgba(241,248,244,.9));border:1px solid white;border-radius:28px;padding:18px;box-shadow:var(--shadow)}.manage-hero h2{margin:4px 0 6px;font-size:24px}.manage-hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.back-button{margin:2px 0 12px;background:transparent;color:var(--accent);font-weight:950;padding:8px 2px}.danger-details{border-color:#f0dcd8}
+    @media(max-width:420px){.app{padding-left:11px;padding-right:11px}.brand h1{font-size:25px}.brand p{font-size:12px}.manage-button{width:52px;height:52px}.hero{padding:17px}.hero h2{font-size:22px}.home-path{gap:6px}.path-step{padding:9px 5px}.path-step small{font-size:9px}.action-tile{padding:14px}.tabs{padding-left:7px;padding-right:7px}.tab{font-size:11px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-copy">
+          <h1>Clair Départ</h1>
+          <p>Le voyage, la liste, puis la dernière vérification.</p>
+          <div class="header-status" id="topStatus">V4.5.2</div>
+        </div>
+        <button class="manage-button" type="button" onclick="showScreen('models')" aria-label="Gérer Clair Départ">
+          <span>•••</span><small>Gérer</small>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div id="homeHero"></div>
+        <div id="homeContent"></div>
+      </section>
+
+      <section id="route" class="screen">
+        <div id="routeContent"></div>
+      </section>
+
+      <section id="prepare" class="screen">
+        <div id="prepareContent"></div>
+      </section>
+
+      <section id="infos" class="screen">
+        <div id="infosContent"></div>
+      </section>
+
+      <section id="models" class="screen">
+        <button class="back-button" type="button" onclick="showScreen('home')">← Retour à l’accueil</button>
+        <div class="manage-hero">
+          <div><span class="eyebrow">Réglages occasionnels</span><h2>Gérer Clair Départ</h2><p>Créer un voyage, changer de départ ou sauvegarder. Rien de tout cela n’encombre l’usage quotidien.</p></div>
+          <div class="big-icon">⚙︎</div>
+        </div>
+        <h2 class="section-title">Mes départs</h2>
+        <div id="departuresList" class="grid"></div>
+        <details class="premium-details">
+          <summary><span>＋ Créer un autre départ</span><small>Choisir un modèle</small></summary>
+          <div class="details-content"><div id="templatesList" class="grid"></div></div>
+        </details>
+        <details class="premium-details danger-details">
+          <summary><span>Sauvegarde et remise à zéro</span><small>À utiliser rarement</small></summary>
+          <div class="details-content">
+            <div class="actions three">
+              <button class="btn secondary" onclick="exportBackup()">Exporter</button>
+              <button class="btn secondary" onclick="document.getElementById('importFile').click()">Importer</button>
+              <button class="btn danger" onclick="resetApp()">Tout effacer</button>
+            </div>
+            <input id="importFile" class="hidden" type="file" accept="application/json" onchange="importBackup(event)" />
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <button class="tab active" data-screen="home" onclick="showScreen('home')"><span>⌂</span>Accueil</button>
+    <button class="tab" data-screen="route" onclick="showScreen('route')"><span>↗</span>Trajet</button>
+    <button class="tab" data-screen="prepare" onclick="showScreen('prepare')"><span>✓</span>Liste</button>
+    <button class="tab" data-screen="infos" onclick="showScreen('infos')"><span>i</span>Infos</button>
+  </nav>
+
+  <div class="modal" id="finalModal" onclick="if(event.target.id==='finalModal') closeFinalCheck()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div><h2>Dernière vérification</h2><div class="sub">La liste courte juste avant de fermer la porte.</div></div>
+        <button class="close" onclick="closeFinalCheck()">×</button>
+      </div>
+      <div id="finalCheckContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'clair_depart_v3';
+const OLD_STORAGE_KEY = 'clair_depart_v1';
+const V34_MIGRATION_KEY = 'clair_depart_v34_fehmarn';
+const V41_LIST_MIGRATION_KEY = 'clair_depart_v41_liste_premium';
+const V42_MEALS_MIGRATION_KEY = 'clair_depart_v42_repas_route';
+const V43_MEALS_MIGRATION_KEY = 'clair_depart_v43_repas_2_jours';
+const V44_BIKES_MIGRATION_KEY = 'clair_depart_v44_velos';
+const V451_BIKE_BAGS_MIGRATION_KEY = 'clair_depart_v451_sacoches_velo';
+const TRIP_MEALS_KEY = 'trip-meals';
+const BIKE_GEAR_KEY = 'bike-gear';
+const LEGACY_TRIP_MEALS_KEYS = new Set(['long-trip-meals', TRIP_MEALS_KEY]);
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const todayISO = () => new Date().toISOString().slice(0,10);
+
+const baseTripMealItems = [
+  'Préparer sandwiches ou wraps',
+  'Prévoir petit déjeuner, fruits et encas',
+  'Repérer un ravitaillement possible en route'
+];
+const caravanTripMealItem = 'Ranger les aliments frais dans le réfrigérateur de la caravane';
+const bikePannierItem = 'Sacoches de vélo et fixations emportées';
+const bikeGearItems = [
+  'Vélos chargés sur le porte-vélos',
+  'Porte-vélos, sangles et serrages vérifiés',
+  bikePannierItem,
+  'Clés des vélos et antivols',
+  'Batteries VAE chargées',
+  'Chargeurs VAE',
+  'Casques, gants et lunettes',
+  'Pompe, kit réparation et multi-outil',
+  'Garmin / GPS et éclairages'
+];
+const bikeFinalCheckItem = 'Vélos, porte-vélos et sangles vérifiés';
+const legacyBagsFinalCheckItem = 'Sacs et bagages chargés';
+const legacyBikeBagItem = 'Sac accessoires vélo prêt';
+const legacyBikeGearLabels = [...bikeGearItems, legacyBikeBagItem, 'Casques', 'Antivols', 'Chargeur VAE', 'Pompe', 'Kit réparation', 'Multi-outil', 'Chargeur Garmin'];
+const legacyTripMealLabels = [
+  'Prévoir les repas selon les étapes et les lieux de nuit',
+  'Préparer sandwiches ou wraps',
+  'Prévoir le petit déjeuner du lendemain',
+  'Fruits faciles à manger',
+  'Encas salés et sucrés',
+  'Glacière et pains de glace',
+  'Serviettes, couverts et sacs poubelle',
+  'Repérer où refaire les courses en route',
+  ...baseTripMealItems,
+  caravanTripMealItem
+];
+
+const finalCheck = [
+  'Téléphones',
+  'Portefeuille, cartes et papiers',
+  'Clés maison, voiture et caravane',
+  'Médicaments et lunettes',
+  'Eau et encas accessibles',
+  'Itinéraire et adresse disponibles',
+  'Attelage, feux et rétroviseurs vérifiés',
+  'Maison fermée, plaques et gaz coupés'
+];
+
+const templates = [
+  {
+    id:'fehmarn', icon:'🚗', name:'Fehmarn – caravane',
+    description:'Le voyage Cherrueix → Fehmarn sur trois jours, avec la nuit habituelle à Bolleville.',
+    defaultTitle:'Cherrueix → Fehmarn', defaultDestination:'Fehmarn', defaultOrigin:'Cherrueix', defaultWith:'Run',
+    defaultStart:'2026-08-02', defaultDepartureTime:'20:00', defaultEnd:'2026-08-04', defaultArrivalTime:'',
+    defaultOptions:{bikes:true},
+    categories:{
+      'Avant le départ':['Confirmer le séjour à Fehmarn','Choisir la deuxième nuit en Allemagne','Enregistrer les adresses et horaires d’arrivée','Vérifier météo, trafic et travaux','Télécharger les cartes hors connexion','Vérifier assurance et assistance'],
+      'Papiers & santé':['Cartes d’identité','Permis et cartes grises','Assurance voiture et caravane','Carte européenne d’assurance maladie','Réservations et confirmations','Médicaments, ordonnances et premiers soins'],
+      'Voiture & sécurité':['Pression et état des pneus','Roue de secours ou kit anti-crevaison','Niveaux et carburant','Gilets de sécurité et triangle','Double des clés accessible'],
+      'Caravane & installation':['Clés, attelage et câble de sécurité','Feux et prise électrique','Rétroviseurs de caravane','Cales et niveau','Rallonge et adaptateur électrique','Eau et produit WC','Bouteille de gaz vérifiée'],
+      'Vélos / VAE': bikeGearItems,
+      'Vêtements & linge':['Vêtements de jour et du soir','Sous-vêtements et chaussettes','Veste et tenue de pluie','Chaussures confortables','Draps, taies et serviettes','Trousse de toilette'],
+      'Cuisine & route':['Eau et gourdes','Café et boissons chaudes','Réfrigérateur de la caravane mis en froid','Vaisselle minimale et torchons','Sacs poubelle'],
+      'Repas du trajet': [...baseTripMealItems, caravanTripMealItem],
+      'Téléphones & photo':['Téléphones','Chargeurs et câbles','Batterie externe, GPS et cartes','Multiprise','Matériel photo si prévu'],
+      'Maison':['Poubelles et réfrigérateur','Fenêtres et volets fermés','Plaques, gaz et appareils coupés','Plantes, courrier ou voisin','Portail ou alarme'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-7':['Confirmer Fehmarn et la deuxième nuit','Vérifier papiers, assurances et assistance','Contrôler voiture, pneus et caravane'],
+      'J-2':['Préparer vêtements, linge et toilette','Regrouper médicaments et documents','Faire les courses pour la route'],
+      'Veille':['Charger les appareils','Préparer réfrigérateur, eau et repas','Charger la caravane et vider les poubelles'],
+      'Jour J':['Contrôler attelage, feux et rétroviseurs','Ouvrir le trajet et garder les adresses accessibles','Faire la dernière vérification puis partir à 20 h']
+    },
+    itinerary:[
+      {startDate:'2026-08-02',startTime:'20:00',from:'Cherrueix',to:'Aire de Bolleville – A29',arrivalDate:'2026-08-03',arrivalTime:'',address:'Aire de Bolleville, A29',notes:'Première nuit sur votre aire habituelle. Installation minimale, sans dételer.'},
+      {startDate:'2026-08-03',startTime:'',from:'Bolleville',to:'Étape en Allemagne',arrivalDate:'2026-08-03',arrivalTime:'',address:'',notes:'Deuxième nuit à choisir selon l’avancée et la fatigue.'},
+      {startDate:'2026-08-04',startTime:'',from:'Étape en Allemagne',to:'Fehmarn',arrivalDate:'2026-08-04',arrivalTime:'',address:'Fehmarn, Allemagne',notes:'Arrivée dans la journée.'}
+    ],
+    contacts:[]
+  },
+  {
+    id:'velo', icon:'🚲', name:'Vélo plusieurs jours',
+    description:'Pour Caen → Cherrueix avec Run, sacoches, GPS et chargeurs.',
+    defaultTitle:'Caen → Cherrueix à vélo', defaultDestination:'Cherrueix', defaultWith:'Run',
+    categories:{
+      'À faire':['Vérifier l’itinéraire','Prévoir les étapes','Regarder la météo','Prévoir un plan B si pluie ou fatigue','Charger Garmin et téléphones'],
+      'À emporter':['Sacoches de vélo et fixations','Casque','Gants','Lunettes','Antivol','Chargeur VAE','Chargeur Garmin','Support téléphone','Batterie externe','Pompe','Chambre à air','Kit réparation','Multi-outil','Gourdes','Barres / fruits secs'],
+      'Vêtements':['Cuissard','Maillot vélo','Coupe-vent','Tenue pluie','Vêtement chaud léger','Vêtements du soir','Sous-vêtements','Chaussettes','Chaussures confort'],
+      'Documents':['Carte identité','Carte bancaire','Carte vitale','Assurance / assistance','Adresses des étapes','Ordonnance si besoin'],
+      'Maison':['Poubelles','Frigo vérifié','Fenêtres fermées','Volets','Plaques coupées','Clés prises'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-7':['Vérifier itinéraire et étapes','Contrôler les vélos','Regarder la météo générale'],
+      'J-2':['Charger Garmin et batteries','Préparer vêtements et trousse santé','Vérifier kit réparation'],
+      'Veille':['Remplir gourdes','Regrouper papiers et chargeurs','Préparer les sacoches'],
+      'Jour J':['Dernière vérification','Fermer la maison','Lancer l’itinéraire']
+    },
+    contacts:[{type:'Fournisseur',name:'Roger Briant',address:'',phone:'',email:'',website:'',hours:'',notes:'Coordonnées à compléter.'}]
+  },
+  {
+    id:'camping', icon:'🏕️', name:'Camping Carnac',
+    description:'Pour la caravane, Carnac, auvent, cuisine et confort simple.',
+    defaultTitle:'Carnac camping', defaultDestination:'Carnac', defaultWith:'Run',
+    categories:{
+      'À faire':['Vérifier réservation camping','Regarder météo','Préparer les courses de base','Vérifier clés caravane','Préparer papiers'],
+      'Caravane':['Clés caravane','Rallonge électrique','Adaptateur électrique','Cales','Niveau','Tapis extérieur','Lampe extérieure','Produit WC si besoin'],
+      'Auvent':['Auvent si prévu','Façades / côtés','Rideaux / fenêtres','Sardines','Maillet','Tapis auvent','Zip vérifié'],
+      'Cuisine & ustensiles':['Cafetière','Couteau de cuisine','Planche à découper','Poêle / casserole','Ouvre-boîte','Tire-bouchon','Torchons','Éponge','Produit vaisselle','Sacs poubelle','Sel / poivre','Huile'],
+      'Linge':['Draps','Taies','Serviettes toilette','Serviettes plage','Torchons','Sac linge sale'],
+      'Électronique':['Téléphones','Chargeurs','Multiprise','Rallonge intérieure','Lampe / frontale','Batterie externe'],
+      'Maison':['Poubelles','Frigo vérifié','Fenêtres fermées','Volets','Plaques coupées','Courrier si besoin'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-7':['Vérifier réservation','Contrôler caravane','Lister courses de base'],
+      'J-2':['Préparer linge','Vérifier rallonges et adaptateurs','Préparer cuisine'],
+      'Veille':['Charger les appareils','Mettre le réfrigérateur en froid','Vider les poubelles'],
+      'Jour J':['Dernière vérification','Prendre adresse camping','Fermer maison']
+    },
+    contacts:[{type:'Camping',name:'Camping / résidence',address:'',phone:'',email:'',website:'',hours:'',notes:'Adresse, emplacement et horaires à compléter.'}]
+  },
+  {
+    id:'vacances', icon:'☀️', name:'Vacances',
+    description:'Pour un départ plus long, familial ou tranquille.',
+    defaultTitle:'Vacances', defaultDestination:'', defaultWith:'Run / famille',
+    categories:{
+      'À faire':['Vérifier réservations','Regarder météo','Préparer pharmacie','Prévenir voisin si besoin','Télécharger ou noter les adresses'],
+      'À emporter':['Vêtements de jour','Tenues du soir','Sous-vêtements','Chaussures confort','Veste légère','Tenue pluie','Maillot de bain'],
+      'Toilette & santé':['Trousse toilette','Médicaments','Crème solaire','Après-soleil','Pansements','Ordonnances'],
+      'Documents':['Cartes identité','Permis','Carte vitale','Assurance','Réservations','Billets / confirmations','Moyen de paiement'],
+      'Électronique':['Téléphones','Chargeurs','Câbles','Batterie externe','Appareil photo si besoin'],
+      'Maison':['Poubelles','Frigo','Plantes','Courrier','Fenêtres','Volets','Alarme','Chauffage / clim'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-7':['Vérifier réservations','Vérifier papiers','Préparer pharmacie'],
+      'J-2':['Faire linge','Préparer sacs','Prévenir voisin si besoin'],
+      'Veille':['Charger appareils','Vider poubelles','Regrouper clés / papiers'],
+      'Jour J':['Dernière vérification','Fermer maison','Prendre adresse']
+    },
+    contacts:[]
+  },
+  {
+    id:'weekend', icon:'🌿', name:'Week-end simple',
+    description:'Pour partir léger, sans préparation lourde.',
+    defaultTitle:'Week-end', defaultDestination:'', defaultWith:'Run',
+    categories:{
+      'Essentiel':['Téléphone','Chargeur','Portefeuille','Clés','Papiers','Médicaments','Lunettes'],
+      'Sac':['Tenue de rechange','Trousse toilette','Veste','Chaussures confort','Livre ou carnet si besoin'],
+      'Maison':['Poubelles','Fenêtres','Plaques coupées','Volets','Clés prises'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-2':['Vérifier météo','Préparer petit sac','Vérifier adresse'],
+      'Veille':['Charger téléphone','Préparer papiers','Vérifier maison'],
+      'Jour J':['Dernière vérification','Fermer maison','Prendre clés']
+    },
+    contacts:[]
+  },
+  {
+    id:'photo', icon:'📷', name:'Séjour photo',
+    description:'Pour une sortie photo : matériel, lumière, lieu, plan B.',
+    defaultTitle:'Séjour photo', defaultDestination:'', defaultWith:'',
+    categories:{
+      'Photo':['Boîtier','Objectif principal','Objectif secondaire','Batteries chargées','Cartes mémoire','Trépied','Filtres ND','Chiffon microfibre','Télécommande si besoin'],
+      'Repérage':['Adresse du lieu','Horaire lever / coucher soleil','Marée si bord de mer','Plan B météo','Idée de série'],
+      'Sac personnel':['Eau','Veste','Chaussures confort','Téléphone','Batterie externe','Papiers'],
+      'Dernière vérification': finalCheck
+    },
+    planning:{
+      'J-2':['Définir intention photo','Vérifier météo / marées','Charger batteries'],
+      'Veille':['Préparer sac photo','Vérifier trépied / filtres','Noter adresse et horaires'],
+      'Jour J':['Prendre sac photo','Prendre eau','Vérifier téléphone / clés']
+    },
+    contacts:[]
+  }
+];
+
+let state = loadState();
+let viewOnlyRemaining = true;
+let editListMode = false;
+let openCats = new Set();
+
+function loadState(){
+  const clean = (obj) => {
+    if(!obj || !Array.isArray(obj.departures)) return {departures:[], activeId:null};
+    obj.departures = obj.departures.filter(d=>d && typeof d==='object');
+    obj.departures.forEach(normalizeDeparture);
+    if(!obj.activeId || !obj.departures.find(d=>d.id===obj.activeId)) obj.activeId = obj.departures[0]?.id || null;
+    return {departures:obj.departures,activeId:obj.activeId};
+  };
+  try{
+    const v3 = localStorage.getItem(STORAGE_KEY);
+    if(v3) return clean(JSON.parse(v3));
+    const old = localStorage.getItem(OLD_STORAGE_KEY);
+    if(old) return clean(JSON.parse(old));
+  }catch(e){console.warn('Clair Départ : sauvegarde illisible',e)}
+  return {departures:[], activeId:null};
+}
+function saveState(){
+  try{localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true;}
+  catch(e){console.warn('Clair Départ : sauvegarde impossible',e); toast('Sauvegarde impossible'); return false;}
+}
+function isCaravanTrip(dep){
+  if(!dep) return false;
+  if(['fehmarn','camping'].includes(dep.templateId)) return true;
+  const source=`${dep.title||''} ${dep.destination||''} ${(dep.categories||[]).map(c=>c.name).join(' ')}`;
+  return /caravane|camping|fehmarn/i.test(source);
+}
+function tripMealItemsFor(dep){
+  const items=[...baseTripMealItems];
+  if(isCaravanTrip(dep)) items.splice(2,0,caravanTripMealItem);
+  return items;
+}
+function isTripMealsCategory(cat){
+  if(!cat) return false;
+  const name=itemKey(cat.name);
+  return LEGACY_TRIP_MEALS_KEYS.has(cat.systemKey) || name==='repas du trajet' || name==='repas de route trajet long';
+}
+function managedTripMealKeys(){return new Set(legacyTripMealLabels.map(itemKey));}
+function ensureTripMealsCategory(dep){
+  if(!dep || !Array.isArray(dep.categories)) return;
+  const matching=dep.categories.filter(isTripMealsCategory);
+  let cat=matching[0];
+  const previousGeneric=[];
+  dep.categories.forEach(c=>{
+    c.items=(c.items||[]).filter(item=>{
+      if(itemKey(item.text)==='repas et encas pour la route'){
+        previousGeneric.push(!!item.done);
+        return false;
+      }
+      return true;
+    });
+  });
+  if(!cat){
+    cat={id:uid(),name:'Repas du trajet',systemKey:TRIP_MEALS_KEY,items:[]};
+    const finalIndex=dep.categories.findIndex(c=>c.name==='Dernière vérification');
+    dep.categories.splice(finalIndex>=0?finalIndex:dep.categories.length,0,cat);
+  }else if(matching.length>1){
+    const merged=matching.flatMap(c=>c.items||[]);
+    cat.items=merged;
+    const keepId=cat.id;
+    dep.categories=dep.categories.filter(c=>!isTripMealsCategory(c) || c.id===keepId);
+  }
+  const oldItems=Array.isArray(cat.items)?cat.items:[];
+  const oldByKey=new Map();
+  oldItems.forEach(i=>{
+    const key=itemKey(i.text); if(!key) return;
+    const prev=oldByKey.get(key);
+    if(!prev) oldByKey.set(key,i);
+    else if(i.done) prev.done=true;
+  });
+  const managed=managedTripMealKeys();
+  const custom=oldItems.filter(i=>!managed.has(itemKey(i.text)));
+  const aliases={
+    'prevoir petit dejeuner fruits et encas':['prévoir le petit déjeuner du lendemain','fruits faciles à manger','encas salés et sucrés','fruits et encas faciles à manger'],
+    'ranger les aliments frais dans le refrigerateur de la caravane':['glacière et pains de glace'],
+    'reperer un ravitaillement possible en route':['repérer où refaire les courses en route']
+  };
+  const doneFor=(label,index)=>{
+    const key=itemKey(label);
+    if(oldByKey.has(key)) return !!oldByKey.get(key).done;
+    const sourceKeys=(aliases[key]||[]).map(itemKey).filter(k=>oldByKey.has(k));
+    if(sourceKeys.length) return sourceKeys.every(k=>!!oldByKey.get(k).done);
+    return index===0 && previousGeneric.some(Boolean);
+  };
+  const desired=tripMealItemsFor(dep);
+  cat.name='Repas du trajet';
+  cat.systemKey=TRIP_MEALS_KEY;
+  cat.items=desired.map((label,index)=>{
+    const existing=oldByKey.get(itemKey(label));
+    return existing ? {...existing,text:label,done:!!existing.done} : {id:uid(),text:label,done:doneFor(label,index)};
+  });
+  const seen=new Set(cat.items.map(i=>itemKey(i.text)));
+  custom.forEach(item=>{const key=itemKey(item.text); if(key&&!seen.has(key)){cat.items.push(item);seen.add(key);}});
+}
+function isBikeGearCategory(cat){
+  if(!cat) return false;
+  return cat.systemKey===BIKE_GEAR_KEY || itemKey(cat.name)==='velos vae';
+}
+function ensureBikeGearCategory(dep){
+  if(!dep || !Array.isArray(dep.categories)) return;
+  const matching=dep.categories.filter(isBikeGearCategory);
+  let cat=matching[0];
+  if(!cat){
+    cat={id:uid(),name:'Vélos / VAE',systemKey:BIKE_GEAR_KEY,items:[]};
+    const caravanIndex=dep.categories.findIndex(c=>itemKey(c.name).includes('caravane'));
+    const finalIndex=dep.categories.findIndex(c=>c.name==='Dernière vérification');
+    const insertAt=caravanIndex>=0 ? caravanIndex+1 : (finalIndex>=0 ? finalIndex : dep.categories.length);
+    dep.categories.splice(insertAt,0,cat);
+  }else if(matching.length>1){
+    const merged=matching.flatMap(c=>c.items||[]);
+    cat.items=merged;
+    const keepId=cat.id;
+    dep.categories=dep.categories.filter(c=>!isBikeGearCategory(c) || c.id===keepId);
+  }
+  const oldItems=Array.isArray(cat.items)?cat.items:[];
+  const oldByKey=new Map();
+  oldItems.forEach(i=>{
+    const key=itemKey(i.text); if(!key) return;
+    const prev=oldByKey.get(key);
+    if(!prev) oldByKey.set(key,i);
+    else if(i.done) prev.done=true;
+  });
+  const managed=new Set(legacyBikeGearLabels.map(itemKey));
+  const custom=oldItems.filter(i=>!managed.has(itemKey(i.text)));
+  cat.name='Vélos / VAE';
+  cat.systemKey=BIKE_GEAR_KEY;
+  cat.items=bikeGearItems.map(label=>{
+    const existing=oldByKey.get(itemKey(label));
+    return existing ? {...existing,text:label,done:!!existing.done} : {id:uid(),text:label,done:false};
+  });
+  const seen=new Set(cat.items.map(i=>itemKey(i.text)));
+  custom.forEach(item=>{const key=itemKey(item.text);if(key&&!seen.has(key)){cat.items.push(item);seen.add(key);}});
+}
+function isLegacyBagsCategory(cat){
+  if(!cat) return false;
+  const key=itemKey(cat.name);
+  return cat.systemKey==='bags' || key==='bagages sacs' || key==='sacs bagages' || key==='bagages';
+}
+function removeLegacyBagsCategory(dep){
+  if(!dep || !Array.isArray(dep.categories)) return false;
+  const oldCats=dep.categories.filter(isLegacyBagsCategory);
+  if(!oldCats.length) return false;
+  const oldItems=oldCats.flatMap(c=>c.items||[]);
+  const toiletry=oldItems.find(i=>itemKey(i.text)==='trousse de toilette rangee' || itemKey(i.text)==='trousse de toilette');
+  const oldBikeBag=oldItems.find(i=>itemKey(i.text)===itemKey(legacyBikeBagItem));
+  dep.categories=dep.categories.filter(c=>!isLegacyBagsCategory(c));
+  let clothes=dep.categories.find(c=>itemKey(c.name).includes('vetement') || itemKey(c.name)==='linge');
+  if(isCaravanTrip(dep) && !clothes){
+    const finalIndex=dep.categories.findIndex(c=>c.name==='Dernière vérification');
+    clothes={id:uid(),name:'Vêtements & linge',items:[]};
+    dep.categories.splice(finalIndex>=0?finalIndex:dep.categories.length,0,clothes);
+  }
+  if(clothes && !(clothes.items||[]).some(i=>itemKey(i.text)==='trousse de toilette')){
+    clothes.items.push({id:uid(),text:'Trousse de toilette',done:!!toiletry?.done});
+  }
+  ensureBikeGearCategory(dep);
+  if(oldBikeBag?.done){
+    const bikeCat=dep.categories.find(isBikeGearCategory);
+    const panniers=(bikeCat?.items||[]).find(i=>itemKey(i.text)===itemKey(bikePannierItem));
+    if(panniers) panniers.done=true;
+  }
+  return true;
+}
+function ensureDynamicFinalCheck(dep){
+  const cat=(dep?.categories||[]).find(c=>c.name==='Dernière vérification');
+  if(!cat) return;
+  const bikeKey=itemKey(bikeFinalCheckItem);
+  const legacyBagKey=itemKey(legacyBagsFinalCheckItem);
+  cat.items=(cat.items||[]).filter(i=>itemKey(i.text)!==legacyBagKey);
+  const bikeExisting=cat.items.find(i=>itemKey(i.text)===bikeKey);
+  const insertBeforeHouse=(item)=>{const houseIndex=cat.items.findIndex(i=>itemKey(i.text).includes('maison fermee'));if(houseIndex>=0)cat.items.splice(houseIndex,0,item);else cat.items.push(item);};
+  if(dep.options?.bikes){if(!bikeExisting) insertBeforeHouse({id:uid(),text:bikeFinalCheckItem,done:false});}
+  else if(bikeExisting) cat.items=cat.items.filter(i=>itemKey(i.text)!==bikeKey);
+}
+function visiblePreparationCategories(dep){
+  if(!dep) return [];
+  const mealsNeeded=tripDayCount(dep)>=2;
+  return (dep.categories||[]).filter(c=>{
+    if(c.name==='Dernière vérification') return false;
+    if(isTripMealsCategory(c)) return mealsNeeded;
+    if(isBikeGearCategory(c)) return !!dep.options?.bikes;
+    return true;
+  });
+}
+
+function normalizeDeparture(dep){
+  dep.id ||= uid(); dep.title ||= 'Départ'; dep.destination ||= ''; dep.origin ||= ''; dep.with ||= '';
+  dep.start ||= ''; dep.end ||= ''; dep.departureTime ||= ''; dep.arrivalTime ||= ''; dep.notes ||= '';
+  dep.categories = Array.isArray(dep.categories) ? dep.categories.filter(c=>c && typeof c==='object') : [];
+  dep.categories.forEach(c=>{
+    c.id ||= uid(); c.name=String(c.name||'Rubrique'); c.items = Array.isArray(c.items) ? c.items.filter(i=>i && typeof i==='object') : [];
+    const unique=new Map();
+    c.items.forEach(i=>{i.id ||= uid(); i.text=String(i.text||'').trim(); i.done=!!i.done; const key=itemKey(i.text); if(!key)return; const prev=unique.get(key); if(!prev)unique.set(key,i); else if(i.done)prev.done=true;});
+    c.items=[...unique.values()];
+  });
+  dep.planning = dep.planning && typeof dep.planning==='object' ? dep.planning : {};
+  dep.stay = dep.stay && typeof dep.stay==='object' ? dep.stay : {};
+  ['name','address','phone','email','code','notes'].forEach(k=>dep.stay[k]=String(dep.stay[k]||''));
+  dep.contacts = Array.isArray(dep.contacts) ? dep.contacts.filter(c=>c && typeof c==='object') : [];
+  dep.options = dep.options && typeof dep.options==='object' ? dep.options : {};
+  if(typeof dep.options.bikes!=='boolean') dep.options.bikes = dep.templateId==='fehmarn' || /fehmarn/i.test(`${dep.title||''} ${dep.destination||''}`);
+  dep.itinerary = Array.isArray(dep.itinerary) ? dep.itinerary.filter(s=>s && typeof s==='object') : [];
+  dep.itinerary.forEach(s=>{s.id ||= uid(); s.startDate ||= ''; s.startTime ||= ''; s.from ||= ''; s.to ||= ''; s.arrivalDate ||= s.startDate || ''; s.arrivalTime ||= ''; s.address ||= ''; s.notes ||= '';});
+  dep.contacts.forEach(c=>{c.id ||= uid(); c.type ||= 'Contact'; c.name ||= ''; c.address ||= ''; c.phone ||= ''; c.email ||= ''; c.website ||= ''; c.hours ||= ''; c.notes ||= '';});
+  const finalCats=dep.categories.filter(c=>c.name==='Dernière vérification');
+  if(!finalCats.length) dep.categories.push({id:uid(),name:'Dernière vérification',items:makeItems(finalCheck)});
+  else if(finalCats.length>1){
+    const main=finalCats[0]; const merged=finalCats.flatMap(c=>c.items||[]); const byKey=new Map();
+    merged.forEach(i=>{const key=itemKey(i.text);if(!key)return;const prev=byKey.get(key);if(!prev)byKey.set(key,i);else if(i.done)prev.done=true;});
+    main.items=[...byKey.values()]; dep.categories=dep.categories.filter(c=>c.name!=='Dernière vérification'||c.id===main.id);
+  }
+  removeLegacyBagsCategory(dep);
+  ensureTripMealsCategory(dep);
+  ensureBikeGearCategory(dep);
+  ensureDynamicFinalCheck(dep);
+}
+function deepClone(obj){return JSON.parse(JSON.stringify(obj));}
+function makeItems(list){return (list||[]).map(text=>({id:uid(),text,done:false}));}
+function templateById(id){return templates.find(t=>t.id===id) || templates[0];}
+function getActive(){return state.departures.find(d=>d.id===state.activeId) || null;}
+function makeDepartureFromTemplate(t){
+  return {
+    id:uid(), templateId:t.id, icon:t.icon, title:t.defaultTitle || t.name, destination:t.defaultDestination || '', origin:t.defaultOrigin || '', with:t.defaultWith || '',
+    start:t.defaultStart || todayISO(), departureTime:t.defaultDepartureTime || '', end:t.defaultEnd || '', arrivalTime:t.defaultArrivalTime || '', createdAt:new Date().toISOString(), notes:'',
+    options:deepClone(t.defaultOptions || {bikes:false}),
+    categories:Object.entries(t.categories).map(([name,items])=>({id:uid(),name,systemKey:(itemKey(name)==='repas du trajet' || itemKey(name)==='repas de route trajet long')?TRIP_MEALS_KEY:(itemKey(name)==='velos vae'?BIKE_GEAR_KEY:undefined),items:makeItems(items)})),
+    planning:deepClone(t.planning),
+    itinerary:deepClone(t.itinerary || []).map(s=>({...s,id:uid()})),
+    stay:{name:'',address:'',phone:'',email:'',code:'',notes:''},
+    contacts:deepClone(t.contacts || []).map(c=>({...c,id:uid()}))
+  };
+}
+function stats(dep){
+  if(!dep) return {done:0,total:0,pct:0,remaining:0};
+  const items = visiblePreparationCategories(dep).flatMap(c=>c.items);
+  const total = items.length; const done = items.filter(i=>i.done).length;
+  return {done,total,remaining:total-done,pct:total?Math.round(done*100/total):0};
+}
+function escapeHTML(s=''){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function nl2br(s=''){return escapeHTML(s).replace(/\n/g,'<br>');}
+function jsArg(value=''){return JSON.stringify(String(value||'')).replace(/"/g,'&quot;');}
+function formatDate(d){if(!d) return ''; const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : String(d);}
+function dateRange(dep){if(!dep) return ''; if(dep.start&&dep.end) return `${formatDate(dep.start)} → ${formatDate(dep.end)}`; if(dep.start) return `Départ le ${formatDate(dep.start)}`; return 'Dates à compléter';}
+function statusLabel(pct){if(pct===100) return 'Prêt à partir'; if(pct>=70) return 'Presque prêt'; return 'À préparer';}
+function toast(msg){const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(window.__toast); window.__toast=setTimeout(()=>el.classList.remove('show'),1700);}
+
+
+const FEHMARN_V40_DEFAULTS = {
+  'À faire':['Vérifier réservations','Finaliser le trajet et la deuxième nuit','Regarder la météo','Vérifier assurance / assistance','Télécharger les cartes utiles'],
+  'Caravane':['Clés caravane','Rallonge électrique','Adaptateur électrique','Cales','Niveau','Produit WC','Contrôler pneus et attelage','Vérifier éclairage caravane'],
+  'Documents':['Cartes identité','Permis','Carte vitale','Carte bancaire','Assurance voiture / caravane','Réservations','Ordonnances si besoin'],
+  'Cuisine & voyage':['Eau','Café / petit déjeuner','Repas simple pour la route','Couverts / assiettes','Torchons','Sacs poubelle'],
+  'Électronique':['Téléphones','Chargeurs','Batterie externe','GPS / cartes','Multiprise','Appareil photo si prévu'],
+  'Maison':['Poubelles','Frigo vérifié','Fenêtres fermées','Volets','Plaques coupées','Courrier / voisin si besoin'],
+  'Dernière vérification':['Téléphone','Portefeuille / carte bancaire','Papiers','Clés','Médicaments','Lunettes','Chargeurs','Eau','Itinéraire prêt','Adresse du séjour','Maison fermée','Plaques / gaz coupés','Fenêtres / volets','Poubelles','Frigo vérifié']
+};
+const FEHMARN_ITEM_ALIASES = {
+  'confirmer le sejour a fehmarn':['Vérifier réservations'],
+  'choisir la deuxieme nuit en allemagne':['Finaliser le trajet et la deuxième nuit'],
+  'verifier meteo trafic et travaux':['Regarder la météo'],
+  'telecharger les cartes hors connexion':['Télécharger les cartes utiles'],
+  'verifier assurance et assistance':['Vérifier assurance / assistance'],
+  'cartes d identite':['Cartes identité'],
+  'permis de conduire':['Permis'],
+  'assurance voiture et caravane':['Assurance voiture / caravane'],
+  'reservations et confirmations':['Réservations'],
+  'ordonnances utiles':['Ordonnances si besoin'],
+  'cles caravane':['Clés caravane'],
+  'pression et etat des pneus':['Contrôler pneus et attelage'],
+  'attelage et cable de securite':['Contrôler pneus et attelage'],
+  'feux et prise electrique':['Vérifier éclairage caravane'],
+  'cales et niveau':['Cales','Niveau'],
+  'rallonge electrique':['Rallonge électrique'],
+  'adaptateur electrique':['Adaptateur électrique'],
+  'produit wc':['Produit WC'],
+  'eau et gourdes':['Eau'],
+  'cafe et petit dejeuner':['Café / petit déjeuner'],
+  'repas simple pour la route':['Repas simple pour la route'],
+  'couverts et vaisselle':['Couverts / assiettes'],
+  'torchons et essuie tout':['Torchons'],
+  'sacs poubelle':['Sacs poubelle'],
+  'telephones':['Téléphones'],
+  'chargeurs et cables':['Chargeurs'],
+  'batterie externe':['Batterie externe'],
+  'gps et cartes':['GPS / cartes'],
+  'multiprise':['Multiprise'],
+  'appareil photo si prevu':['Appareil photo si prévu'],
+  'poubelles sorties':['Poubelles'],
+  'refrigerateur verifie':['Frigo vérifié'],
+  'fenetres fermees':['Fenêtres fermées'],
+  'volets fermes':['Volets'],
+  'plaques et gaz coupes':['Plaques coupées'],
+  'plantes courrier ou voisin':['Courrier / voisin si besoin'],
+  'portefeuille cartes et papiers':['Portefeuille / carte bancaire','Papiers'],
+  'cles maison voiture et caravane':['Clés'],
+  'medicaments et lunettes':['Médicaments','Lunettes'],
+  'eau et encas accessibles':['Eau'],
+  'itineraire et adresse disponibles':['Itinéraire prêt','Adresse du séjour'],
+  'maison fermee plaques et gaz coupes':['Maison fermée','Plaques / gaz coupés']
+};
+function itemKey(value=''){
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function migrateFehmarnListsV41(){
+  if(localStorage.getItem(V41_LIST_MIGRATION_KEY)) return;
+  const template=templateById('fehmarn');
+  const oldDefaultKeys=new Set(Object.values(FEHMARN_V40_DEFAULTS).flat().map(itemKey));
+  const newDefaultKeys=new Set(Object.values(template.categories).flat().map(itemKey));
+  const oldCategoryKeys=new Set(Object.keys(FEHMARN_V40_DEFAULTS).map(itemKey));
+  const newCategoryKeys=new Set(Object.keys(template.categories).map(itemKey));
+  let changed=false;
+  state.departures.forEach(dep=>{
+    if(!(dep.templateId==='fehmarn' || /fehmarn/i.test(`${dep.title||''} ${dep.destination||''}`))) return;
+    const oldState=new Map();
+    const customItems=[];
+    const customCategories=[];
+    (dep.categories||[]).forEach(cat=>{
+      const catKey=itemKey(cat.name);
+      (cat.items||[]).forEach(item=>{
+        const key=itemKey(item.text);
+        oldState.set(key, !!item.done);
+        if(!oldDefaultKeys.has(key) && !newDefaultKeys.has(key)) customItems.push({text:item.text,done:!!item.done});
+      });
+      if(!oldCategoryKeys.has(catKey) && !newCategoryKeys.has(catKey) && cat.name!=='Dernière vérification') customCategories.push(deepClone(cat));
+    });
+    const doneFor=(label)=>{
+      const key=itemKey(label);
+      if(oldState.has(key)) return oldState.get(key);
+      const aliases=FEHMARN_ITEM_ALIASES[key]||[];
+      return aliases.length ? aliases.every(a=>oldState.get(itemKey(a))===true) : false;
+    };
+    const fresh=Object.entries(template.categories).map(([name,items])=>({id:uid(),name,items:items.map(label=>({id:uid(),text:label,done:doneFor(label)}))}));
+    const uniqueCustom=[]; const seen=new Set();
+    customItems.forEach(item=>{const key=itemKey(item.text); if(key&&!seen.has(key)){seen.add(key);uniqueCustom.push({id:uid(),text:item.text,done:item.done});}});
+    if(uniqueCustom.length) fresh.splice(fresh.length-1,0,{id:uid(),name:'Mes ajouts',items:uniqueCustom});
+    customCategories.forEach(cat=>fresh.splice(fresh.length-1,0,cat));
+    dep.categories=fresh;
+    ensureTripMealsCategory(dep);
+    dep.planning=deepClone(template.planning);
+    changed=true;
+  });
+  if(changed) saveState();
+  localStorage.setItem(V41_LIST_MIGRATION_KEY,'1');
+}
+function migrateLongTripMealsV42(){
+  if(localStorage.getItem(V42_MEALS_MIGRATION_KEY)) return;
+  state.departures.forEach(dep=>ensureTripMealsCategory(dep));
+  saveState();
+  localStorage.setItem(V42_MEALS_MIGRATION_KEY,'1');
+}
+function replaceCategoryItem(dep, categoryName, oldLabels, newLabel){
+  const cat=(dep.categories||[]).find(c=>itemKey(c.name)===itemKey(categoryName));
+  if(!cat) return;
+  const oldKeys=new Set(oldLabels.map(itemKey));
+  const matches=(cat.items||[]).filter(i=>oldKeys.has(itemKey(i.text)));
+  const existing=(cat.items||[]).find(i=>itemKey(i.text)===itemKey(newLabel));
+  const done=matches.length ? matches.every(i=>!!i.done) : false;
+  cat.items=(cat.items||[]).filter(i=>!oldKeys.has(itemKey(i.text)) || itemKey(i.text)===itemKey(newLabel));
+  if(existing){existing.text=newLabel; existing.done=existing.done||done;}
+  else if(matches.length){cat.items.push({id:uid(),text:newLabel,done});}
+}
+function migrateTripMealsV43(){
+  if(localStorage.getItem(V43_MEALS_MIGRATION_KEY)) return;
+  state.departures.forEach(dep=>{
+    ensureTripMealsCategory(dep);
+    if(isCaravanTrip(dep)){
+      replaceCategoryItem(dep,'Cuisine & route',['Glacière ou réfrigérateur prêt','Réfrigérateur ou glacière prêt'],'Réfrigérateur de la caravane mis en froid');
+      const veille=dep.planning?.Veille;
+      if(Array.isArray(veille)) dep.planning.Veille=veille.map(x=>/préparer glacière/i.test(x)?'Mettre le réfrigérateur en froid':x);
+    }
+  });
+  saveState();
+  localStorage.setItem(V43_MEALS_MIGRATION_KEY,'1');
+}
+
+function migrateBikeGearV44(){
+  if(localStorage.getItem(V44_BIKES_MIGRATION_KEY)) return;
+  state.departures.forEach(dep=>{
+    dep.options = dep.options && typeof dep.options==='object' ? dep.options : {};
+    if(typeof dep.options.bikes!=='boolean') dep.options.bikes = dep.templateId==='fehmarn' || /fehmarn/i.test(`${dep.title||''} ${dep.destination||''}`);
+    ensureBikeGearCategory(dep);
+    ensureDynamicFinalCheck(dep);
+  });
+  saveState();
+  localStorage.setItem(V44_BIKES_MIGRATION_KEY,'1');
+}
+function migrateBikeBagsV451(){
+  if(localStorage.getItem(V451_BIKE_BAGS_MIGRATION_KEY)) return;
+  state.departures.forEach(dep=>{
+    removeLegacyBagsCategory(dep);
+    ensureBikeGearCategory(dep);
+    ensureDynamicFinalCheck(dep);
+  });
+  saveState();
+  localStorage.setItem(V451_BIKE_BAGS_MIGRATION_KEY,'1');
+}
+
+function categoryIcon(name=''){
+  const key=itemKey(name);
+  if(key.includes('avant')) return '✓';
+  if(key.includes('papier') || key.includes('sante')) return '▤';
+  if(key.includes('voiture') || key.includes('securite')) return '🚗';
+  if(key.includes('caravane')) return '◇';
+  if(key.includes('velo') || key.includes('vae')) return '🚲';
+  if(key==='sac') return '🎒';
+  if(key.includes('vetement') || key.includes('linge')) return '⌁';
+  if(key.includes('repas')) return '🥪';
+  if(key.includes('cuisine') || key.includes('route')) return '☕';
+  if(key.includes('telephone') || key.includes('photo')) return '◉';
+  if(key.includes('maison')) return '⌂';
+  if(key.includes('ajout')) return '＋';
+  return '•';
+}
+
+function init(){
+  if(!localStorage.getItem(V34_MIGRATION_KEY)){
+    let fehmarn = state.departures.find(d=>/fehmarn/i.test(`${d.title||''} ${d.destination||''}`));
+    if(!fehmarn){fehmarn=makeDepartureFromTemplate(templateById('fehmarn')); state.departures.unshift(fehmarn);}
+    state.activeId=fehmarn.id; saveState(); localStorage.setItem(V34_MIGRATION_KEY,'1');
+  }
+  migrateFehmarnListsV41();
+  migrateLongTripMealsV42();
+  migrateTripMealsV43();
+  migrateBikeGearV44();
+  migrateBikeBagsV451();
+  renderAll();
+}
+function renderAll(){renderTop(); renderHome(); renderRoute(); renderPrepare(); renderInfos(); renderModels();}
+function renderTop(){const dep=getActive(); const s=preparationStats(dep); document.getElementById('topStatus').textContent = dep ? `${s.pct}% prêt · ${s.remaining} à faire` : 'Aucun départ';}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id)); document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.screen===id)); if(id==='route') renderRoute(); if(id==='prepare') renderPrepare(); if(id==='infos') renderInfos(); if(id==='models') renderModels(); window.scrollTo({top:0,behavior:'smooth'});}
+
+function preparationStats(dep){const items=visiblePreparationCategories(dep).flatMap(c=>c.items); const total=items.length; const done=items.filter(i=>i.done).length; return {done,total,remaining:total-done,pct:total?Math.round(done*100/total):0};}
+function preparationRemaining(dep){return preparationStats(dep).remaining;}
+function routeIsComplete(dep){return !!(dep?.origin && dep?.destination && dep?.start && dep?.end && dep?.itinerary?.length && dep.itinerary.every(s=>s.startDate && s.from && s.to));}
+function stayIsComplete(dep){return !!(dep?.stay?.name || dep?.stay?.address || dep?.stay?.phone);}
+function nextFocus(dep){
+  if(!routeIsComplete(dep)) return {eyebrow:'Première étape',title:'Compléter le trajet',text:'Vérifie les dates, les lieux et les étapes du voyage.',button:'Ouvrir le trajet',action:"showScreen('route')"};
+  const ps=preparationStats(dep); const remaining=ps.remaining;
+  if(remaining>0 && ps.done===0) return {eyebrow:'La prochaine étape',title:'Commencer la préparation',text:`La liste est prête avec ${remaining} points, rangés par rubriques.`,button:'Ouvrir la liste',action:"showRemaining()"};
+  if(remaining>0) return {eyebrow:'À faire maintenant',title:`${remaining} point${remaining>1?'s':''} à préparer`,text:'La liste montre d’abord uniquement ce qui reste.',button:'Continuer la liste',action:"showRemaining()"};
+  return {eyebrow:'Tout est préparé',title:'Faire la dernière vérification',text:'La liste courte à ouvrir juste avant de fermer la porte.',button:'Ouvrir la vérification',action:'openFinalCheck()'};
+}
+function renderHome(){
+  const dep=getActive(); const hero=document.getElementById('homeHero'); const content=document.getElementById('homeContent');
+  if(!dep){
+    hero.innerHTML = `<div class="hero"><div class="hero-line"><div><span class="eyebrow">Clair Départ</span><h2>Créer un premier voyage</h2><div class="meta">Choisis un modèle. Ensuite, l’application ne montre plus que le trajet, la liste et les informations utiles.</div></div><div class="big-icon">🧭</div></div><div class="actions"><button class="btn" onclick="showScreen('models')">Choisir un modèle</button></div></div>`;
+    content.innerHTML = '';
+    return;
+  }
+  const s=preparationStats(dep); const focus=nextFocus(dep); const remain=remainingItems(dep).slice(0,3);
+  const routeDone=routeIsComplete(dep); const listDone=preparationRemaining(dep)===0; const infoDone=stayIsComplete(dep);
+  hero.innerHTML = `
+    <div class="hero">
+      <div class="hero-line"><div><span class="eyebrow">Voyage en cours</span><h2>${escapeHTML(dep.title || 'Départ sans titre')}</h2><div class="meta">${escapeHTML(dep.origin||'Départ à préciser')} → ${escapeHTML(dep.destination||'Destination à préciser')}<br>${dateRange(dep)}${dep.with?` · Avec ${escapeHTML(dep.with)}`:''}</div></div><div class="big-icon">${escapeHTML(dep.icon || '🧭')}</div></div>
+      <div class="progress"><div class="bar"><div class="fill" style="width:${s.pct}%"></div></div><div class="progress-row"><span>${statusLabel(s.pct)}</span><span>${s.pct}%</span></div></div>
+      <div class="home-path">
+        <div class="path-step ${routeDone?'done':''} ${!routeDone?'current':''}"><b>1 · Trajet</b><small>${routeDone?'Complet':'À vérifier'}</small></div>
+        <div class="path-step ${listDone?'done':''} ${routeDone&&!listDone?'current':''}"><b>2 · Liste</b><small>${listDone?'Terminée':preparationRemaining(dep)+' à faire'}</small></div>
+        <div class="path-step ${listDone?'current':''}"><b>3 · Vérifier</b><small>Juste avant de partir</small></div>
+      </div>
+    </div>
+    <div class="focus-card"><span class="eyebrow">${focus.eyebrow}</span><h3>${focus.title}</h3><p>${focus.text}</p><button class="btn" onclick="${focus.action}">${focus.button}</button></div>`;
+  content.innerHTML = `
+    <h2 class="section-title">L’essentiel</h2>
+    <div class="action-grid">
+      <button class="action-tile" onclick="showScreen('route')"><span class="tile-icon">↗</span><b>Trajet</b><small>${tripDayCount(dep)} jour${tripDayCount(dep)>1?'s':''} · ${dep.itinerary.length} étape${dep.itinerary.length>1?'s':''}</small><span class="arrow">Ouvrir →</span></button>
+      <button class="action-tile" onclick="showRemaining()"><span class="tile-icon">✓</span><b>Liste</b><small>${preparationRemaining(dep)} point${preparationRemaining(dep)>1?'s':''} à préparer</small><span class="arrow">Continuer →</span></button>
+      <button class="action-tile" onclick="showScreen('infos')"><span class="tile-icon">i</span><b>Infos</b><small>${infoDone?'Adresse ou contact enregistré':'Séjour et contacts à compléter'}</small><span class="arrow">Consulter →</span></button>
+    </div>
+    <div class="chat-card"><span class="chat-mark">✦</span><div><b>Un coup de main avec Chat</b><small>Le trajet et ce qui reste seront préparés automatiquement.</small></div><button type="button" onclick="openChatAssistant()">Ouvrir Chat</button></div>
+    <h2 class="section-title">Prochains points</h2>
+    <div class="mini-card">${remain.length?`<div class="quick-list">${remain.map(r=>`<div class="quick-row"><strong>${escapeHTML(r.text)}</strong><span>${escapeHTML(r.cat)}</span></div>`).join('')}</div><div class="actions"><button class="btn secondary" onclick="showRemaining()">Voir toute la liste</button></div>`:'<div class="empty">La préparation est terminée. Il reste seulement la dernière vérification.</div>'}</div>
+    <details class="premium-details" style="margin-top:12px"><summary><span>Planning J-7, J-2, veille et jour J</span><small>Agenda disponible</small></summary><div class="details-content"><div class="timeline">${timelineHTML(dep,false)}</div><div class="actions"><button class="btn secondary" onclick="downloadPreparationICS()">Ajouter à l’agenda</button></div></div></details>`;
+}
+function templateCardHTML(t){return `<div class="card template"><div class="icon">${t.icon}</div><div class="template-main"><h4>${escapeHTML(t.name)}</h4><div class="mini">${escapeHTML(t.description)}</div><div class="badges"><span class="badge">simple</span><span class="badge">réutilisable</span></div></div><button class="btn small" onclick="createDeparture('${t.id}')">Créer</button></div>`;}
+function remainingItems(dep){return visiblePreparationCategories(dep).flatMap(c=>c.items.filter(i=>!i.done).map(i=>({cat:c.name,text:i.text,catId:c.id,itemId:i.id})))}
+function showRemaining(){viewOnlyRemaining=true; showScreen('prepare');}
+function timelineHTML(dep,compact=false){
+  const entries=Object.entries(dep.planning || {});
+  const shown=compact?entries.slice(-2):entries;
+  if(!shown.length) return '<div class="empty">Aucun planning prévu.</div>';
+  return shown.map(([label,items])=>`<div class="time"><div class="dot">${escapeHTML(label)}</div><div><h4>${escapeHTML(label)}</h4><ul>${(items||[]).map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul></div></div>`).join('');
+}
+
+
+function tripDayCount(dep){
+  if(!dep?.start || !dep?.end) return dep?.start ? 1 : 0;
+  const a=new Date(dep.start+'T12:00:00'); const b=new Date(dep.end+'T12:00:00');
+  return Math.max(1,Math.round((b-a)/86400000)+1);
+}
+function dateTimeLabel(date,time){return `${formatDate(date)||'Date à préciser'}${time?` · ${time.replace(':',' h ')}`:''}`;}
+function routePreviewHTML(dep,limit=4){
+  const stages=(dep?.itinerary||[]).slice(0,limit);
+  if(!stages.length) return '<div class="empty">Aucune étape. Ouvre Trajet pour commencer.</div>';
+  return stages.map((s,i)=>`<div class="route-preview-item"><div class="step-dot">${i+1}</div><div><b>${escapeHTML(s.from||'Départ')} → ${escapeHTML(s.to||'Arrivée')}</b><small>${dateTimeLabel(s.startDate,s.startTime)}${s.notes?` · ${escapeHTML(s.notes)}`:''}</small></div></div>`).join('');
+}
+function renderRoute(){
+  const dep=getActive(); const wrap=document.getElementById('routeContent');
+  if(!dep){wrap.innerHTML='<div class="empty">Crée ou sélectionne un départ pour construire le trajet.</div>'; return;}
+  const incomplete=!routeIsComplete(dep);
+  wrap.innerHTML = `
+    <div class="hero">
+      <div class="hero-line"><div><span class="eyebrow">Trajet du voyage</span><h2>${escapeHTML(dep.origin||'Départ à préciser')} → ${escapeHTML(dep.destination||'Arrivée à préciser')}</h2><div class="meta">${dateTimeLabel(dep.start,dep.departureTime)}<br>Arrivée : ${dateTimeLabel(dep.end,dep.arrivalTime)}</div></div><div class="big-icon">↗</div></div>
+      <div class="trip-count">${tripDayCount(dep)} jour${tripDayCount(dep)>1?'s':''} · ${dep.itinerary.length} étape${dep.itinerary.length>1?'s':''}${tripDayCount(dep)>=2?' · repas du trajet':''}${dep.options?.bikes?' · vélos / VAE':''}</div>
+    </div>
+    <h2 class="section-title">Départ et arrivée</h2>
+    <details class="premium-details journey-editor" ${incomplete?'open':''}>
+      <summary><span>${incomplete?'À compléter':'Informations générales'}</span><small>${formatDate(dep.start)||'—'} → ${formatDate(dep.end)||'—'}</small></summary>
+      <div class="details-content"><div class="field-grid two">
+        <div><label>Lieu de départ</label><input value="${escapeHTML(dep.origin||'')}" oninput="updateTripField('origin',this.value)" placeholder="Cherrueix"></div>
+        <div><label>Destination finale</label><input value="${escapeHTML(dep.destination||'')}" oninput="updateTripField('destination',this.value)" placeholder="Fehmarn"></div>
+        <div><label>Date de départ</label><input type="date" lang="fr" value="${escapeHTML(dep.start||'')}" onchange="updateTripField('start',this.value,true)"><span class="formatted-date">${formatDate(dep.start)||'Date à choisir'}</span></div>
+        <div><label>Heure de départ</label><input type="time" value="${escapeHTML(dep.departureTime||'')}" onchange="updateTripField('departureTime',this.value,true)"></div>
+        <div><label>Date d’arrivée</label><input type="date" lang="fr" value="${escapeHTML(dep.end||'')}" onchange="updateTripField('end',this.value,true)"><span class="formatted-date">${formatDate(dep.end)||'Date à choisir'}</span></div>
+        <div><label>Heure d’arrivée</label><input type="time" value="${escapeHTML(dep.arrivalTime||'')}" onchange="updateTripField('arrivalTime',this.value,true)"></div>
+      </div><div class="calendar-note">Les dates sont affichées au format français : jour / mois / année.</div></div>
+    </details>
+    <h2 class="section-title">Ce que nous emportons</h2>
+    <button class="equipment-choice ${dep.options?.bikes?'active':''}" onclick="toggleTravelOption('bikes')">
+      <span class="equipment-icon">🚲</span><span><b>Vélos / VAE emportés</b><small>${dep.options?.bikes?'La rubrique vélo et le contrôle du porte-vélos sont dans la liste.':'Touchez ici lorsque les vélos voyagent avec vous.'}</small></span><span class="equipment-state">${dep.options?.bikes?'Oui':'Non'}</span>
+    </button>
+    <h2 class="section-title">Les étapes</h2>
+    <div id="stagesWrap">${dep.itinerary.length?dep.itinerary.map(stageHTML).join(''):'<div class="empty">Aucune étape enregistrée.</div>'}</div>
+    <button class="btn full" onclick="addStage()">＋ Ajouter une étape</button>
+    <details class="premium-details" style="margin-top:12px"><summary><span>Agenda et autres actions</span><small>Copier ou préremplir</small></summary><div class="details-content"><div class="actions three"><button class="btn" onclick="downloadTripICS()">Voyage dans l’agenda</button><button class="btn secondary" onclick="copyTripSummary()">Copier le trajet</button><button class="btn sand" onclick="applyFehmarnTrip()">Recharger Fehmarn</button></div></div></details>`;
+}
+function stageHTML(stage,index){
+  const incomplete=!(stage.startDate && stage.from && stage.to);
+  return `<details class="stage-card" ${incomplete?'open':''}>
+    <summary><div class="stage-number"><span>${index+1}</span></div><div class="stage-summary-main"><b>${escapeHTML(stage.from||'Départ à préciser')} → ${escapeHTML(stage.to||'Arrivée à préciser')}</b><small>${dateTimeLabel(stage.startDate,stage.startTime)}${stage.arrivalDate?` · arrivée ${dateTimeLabel(stage.arrivalDate,stage.arrivalTime)}`:''}</small></div></summary>
+    <div class="stage-body">
+      <div class="route-line two"><div><label>De</label><input value="${escapeHTML(stage.from||'')}" oninput="updateStage(${index},'from',this.value)" placeholder="Lieu de départ"></div><div><label>À</label><input value="${escapeHTML(stage.to||'')}" oninput="updateStage(${index},'to',this.value)" placeholder="Étape ou arrivée"></div></div>
+      <div class="route-line four" style="margin-top:10px">
+        <div><label>Date de départ</label><input type="date" lang="fr" value="${escapeHTML(stage.startDate||'')}" onchange="updateStage(${index},'startDate',this.value,true)"><span class="formatted-date">${formatDate(stage.startDate)||'Date à choisir'}</span></div>
+        <div><label>Heure</label><input type="time" value="${escapeHTML(stage.startTime||'')}" onchange="updateStage(${index},'startTime',this.value)"></div>
+        <div><label>Date d’arrivée</label><input type="date" lang="fr" value="${escapeHTML(stage.arrivalDate||'')}" onchange="updateStage(${index},'arrivalDate',this.value)"><span class="formatted-date">${formatDate(stage.arrivalDate)||'Date à choisir'}</span></div>
+        <div><label>Heure</label><input type="time" value="${escapeHTML(stage.arrivalTime||'')}" onchange="updateStage(${index},'arrivalTime',this.value)"></div>
+      </div>
+      <div style="margin-top:10px"><label>Adresse ou repère</label><input value="${escapeHTML(stage.address||'')}" oninput="updateStage(${index},'address',this.value)" placeholder="Aire, camping, hôtel, ville…"></div>
+      <div style="margin-top:10px"><label>Note utile</label><textarea oninput="updateStage(${index},'notes',this.value)" placeholder="Nuit, pause, consignes…">${escapeHTML(stage.notes||'')}</textarea></div>
+      <div class="stage-tools">${stage.address?`<button onclick="openMap(${JSON.stringify(stage.address).replace(/"/g,'&quot;')})">Adresse</button>`:''}<button onclick="moveStage(${index},-1)">↑ Monter</button><button onclick="moveStage(${index},1)">↓ Descendre</button><button class="remove" onclick="deleteStage(${index})">Supprimer</button></div>
+    </div>
+  </details>`;
+}
+function toggleTravelOption(option){const dep=getActive(); if(!dep) return; dep.options ||= {}; dep.options[option]=!dep.options[option]; if(option==='bikes'){ensureBikeGearCategory(dep);ensureDynamicFinalCheck(dep);} saveState();renderAll();showScreen('route');toast(dep.options[option]?'Vélos ajoutés à la liste':'Vélos retirés de la liste');}
+function updateTripField(field,value,rerender=false){const dep=getActive(); if(!dep) return; dep[field]=value; ensureTripMealsCategory(dep); ensureBikeGearCategory(dep); ensureDynamicFinalCheck(dep); saveState(); renderTop(); if(rerender){renderRoute();renderHome();renderPrepare();}}
+function updateStage(index,field,value,rerender=false){const dep=getActive(); const stage=dep?.itinerary?.[index]; if(!stage) return; stage[field]=value; saveState(); if(rerender){renderRoute();renderHome();}}
+function addStage(){const dep=getActive(); if(!dep) return; const last=dep.itinerary.at(-1); dep.itinerary.push({id:uid(),startDate:last?.arrivalDate||dep.start||'',startTime:'',from:last?.to||'',to:'',arrivalDate:last?.arrivalDate||dep.end||'',arrivalTime:'',address:'',notes:''}); saveState(); renderRoute(); renderHome(); toast('Étape ajoutée');}
+function deleteStage(index){const dep=getActive(); if(!dep || !confirm('Supprimer cette étape ?')) return; dep.itinerary.splice(index,1); saveState(); renderRoute(); renderHome();}
+function moveStage(index,delta){const dep=getActive(); if(!dep) return; const target=index+delta; if(target<0||target>=dep.itinerary.length) return; [dep.itinerary[index],dep.itinerary[target]]=[dep.itinerary[target],dep.itinerary[index]]; saveState(); renderRoute(); renderHome();}
+function applyFehmarnTrip(){
+  const dep=getActive(); if(!dep) return; if(!confirm('Préremplir ce départ avec Cherrueix → Fehmarn du 2 au 4 août 2026 ?')) return;
+  const t=templateById('fehmarn'); dep.title=t.defaultTitle; dep.icon=t.icon; dep.origin=t.defaultOrigin; dep.destination=t.defaultDestination; dep.with=t.defaultWith; dep.start=t.defaultStart; dep.departureTime=t.defaultDepartureTime; dep.end=t.defaultEnd; dep.arrivalTime=t.defaultArrivalTime; dep.options={...(dep.options||{}),bikes:true}; dep.itinerary=deepClone(t.itinerary).map(s=>({...s,id:uid()})); ensureBikeGearCategory(dep); ensureDynamicFinalCheck(dep); saveState(); renderAll(); showScreen('route'); toast('Trajet Fehmarn ajouté');
+}
+function copyTripSummary(){const dep=getActive(); if(!dep) return; const lines=[`Trajet — ${dep.title}`,`Départ : ${dep.origin||'à préciser'} — ${dateTimeLabel(dep.start,dep.departureTime)}`,`Arrivée : ${dep.destination||'à préciser'} — ${dateTimeLabel(dep.end,dep.arrivalTime)}`,'',...(dep.itinerary||[]).map((s,i)=>`${i+1}. ${s.from||'Départ'} → ${s.to||'Arrivée'} — ${dateTimeLabel(s.startDate,s.startTime)}${s.arrivalDate?` / arrivée ${dateTimeLabel(s.arrivalDate,s.arrivalTime)}`:''}${s.notes?`\n   ${s.notes}`:''}`)]; navigator.clipboard?.writeText(lines.join('\n')).then(()=>toast('Trajet copié')).catch(()=>toast('Copie impossible'));}
+
+function renderPrepare(){
+  const dep=getActive(); const wrap=document.getElementById('prepareContent');
+  if(!dep){wrap.innerHTML='<div class="empty">Crée ou sélectionne un départ pour préparer la liste.</div>'; return;}
+  const s=preparationStats(dep); const cats=visiblePreparationCategories(dep); const prepRemaining=s.remaining;
+  wrap.innerHTML = `
+    <div class="hero">
+      <div class="hero-line"><div><span class="eyebrow">Préparation</span><h2>${prepRemaining?`${prepRemaining} point${prepRemaining>1?'s':''} à faire`:'La liste est terminée'}</h2><div class="meta">${escapeHTML(dep.title)} · les rubriques sont rangées dans l’ordre utile.</div></div><div class="big-icon">✓</div></div>
+      <div class="progress"><div class="bar"><div class="fill" style="width:${s.pct}%"></div></div><div class="progress-row"><span>${statusLabel(s.pct)}</span><span>${s.pct}%</span></div></div>
+      <div class="list-switch"><button class="${viewOnlyRemaining?'active':''}" onclick="setListView(true)">À faire · ${prepRemaining}</button><button class="${!viewOnlyRemaining?'active':''}" onclick="setListView(false)">Toute la liste</button></div>
+    </div>
+    <button class="btn final-button" onclick="openFinalCheck()">Dernière vérification avant de partir</button>
+    <h2 class="section-title">${viewOnlyRemaining?'À préparer':'Liste complète'}</h2>
+    ${editListMode?'<div class="edit-strip"><div><b>Mode modification</b><br>Ajout et suppression sont visibles.</div><button class="btn small secondary" onclick="toggleListEdit()">Terminer</button></div>':''}
+    <div id="categoriesWrap" class="${editListMode?'edit-mode':''}">${cats.map((c,i)=>categoryHTML(c,i)).join('') || '<div class="empty">Rien ne reste à préparer.</div>'}</div>
+    <details class="premium-details" style="margin-top:12px"><summary><span>Adapter la liste</span><small>À utiliser seulement si nécessaire</small></summary><div class="details-content"><div class="tools"><button class="btn small secondary" onclick="setAll(false)">Réinitialiser la préparation</button><button class="btn small secondary" onclick="setAll(true)">Tout marquer comme prêt</button><button class="btn small ghost" onclick="addCategoryPrompt()">Ajouter une rubrique</button><button class="btn small" onclick="toggleListEdit()">${editListMode?'Terminer':'Modifier les éléments'}</button></div><p class="list-note">La dernière vérification reste toujours séparée : elle ne sera jamais cochée par ces boutons.</p></div></details>`;
+}
+function categoryHTML(cat,index=0){
+  const visible = viewOnlyRemaining ? cat.items.filter(i=>!i.done) : cat.items;
+  if(viewOnlyRemaining && !visible.length) return '';
+  const done = cat.items.filter(i=>i.done).length; const total=cat.items.length;
+  const shouldOpen = openCats.has(cat.id) || (viewOnlyRemaining && index===0);
+  return `<details class="category" ${shouldOpen?'open':''} ontoggle="rememberCat('${cat.id}',this.open)">
+    <summary><span class="chev">›</span><span class="cat-icon">${categoryIcon(cat.name)}</span><span class="cat-title">${escapeHTML(cat.name)}</span><span class="cat-count">${viewOnlyRemaining?`${visible.length} à faire`:`${done}/${total}`}</span></summary>
+    <div class="cat-body">
+      ${visible.length?`<div class="checklist">${visible.map(i=>checkItemHTML(cat.id,i)).join('')}</div>`:'<div class="empty">Tout est coché dans cette rubrique.</div>'}
+      ${visible.length?`<div class="category-ready"><button class="btn small secondary" onclick="setCategory('${cat.id}',true)">Tout est prêt dans cette rubrique</button></div>`:''}
+      <div class="add-line"><input id="add-${cat.id}" placeholder="Ajouter un élément" onkeydown="if(event.key==='Enter') addItem('${cat.id}')"><button class="btn small" onclick="addItem('${cat.id}')">Ajouter</button></div>
+    </div>
+  </details>`;
+}
+function checkItemHTML(catId,item){return `<label class="check-item ${item.done?'done':''}"><input type="checkbox" ${item.done?'checked':''} onchange="toggleItem('${catId}','${item.id}',this.checked)"><span>${escapeHTML(item.text)}</span><button type="button" class="del" onclick="event.preventDefault();deleteItem('${catId}','${item.id}')">×</button></label>`;}
+function rememberCat(id,open){if(open) openCats.add(id); else openCats.delete(id);}
+function toggleRemaining(){viewOnlyRemaining=!viewOnlyRemaining; renderPrepare();}
+function setListView(remaining){viewOnlyRemaining=!!remaining; renderPrepare();}
+function toggleListEdit(){editListMode=!editListMode; if(editListMode) viewOnlyRemaining=false; renderPrepare();}
+function toggleItem(catId,itemId,done){const dep=getActive(); const item=dep?.categories.find(c=>c.id===catId)?.items.find(i=>i.id===itemId); if(item){item.done=done; saveState(); renderAll();}}
+function setCategory(catId,done){const dep=getActive(); const cat=dep?.categories.find(c=>c.id===catId); if(cat){cat.items.forEach(i=>i.done=done); saveState(); renderAll();}}
+function setAll(done){const dep=getActive(); if(!dep) return; visiblePreparationCategories(dep).forEach(c=>c.items.forEach(i=>i.done=done)); saveState(); renderAll();}
+function addItem(catId){const input=document.getElementById('add-'+catId); const text=(input?.value||'').trim(); if(!text) return; const dep=getActive(); const cat=dep?.categories.find(c=>c.id===catId); if(cat){cat.items.push({id:uid(),text,done:false}); input.value=''; openCats.add(catId); saveState(); renderAll(); toast('Ajouté');}}
+function deleteItem(catId,itemId){const dep=getActive(); const cat=dep?.categories.find(c=>c.id===catId); if(cat){cat.items=cat.items.filter(i=>i.id!==itemId); saveState(); renderAll();}}
+function addCategoryPrompt(){const name=prompt('Nom de la rubrique'); if(!name) return; const dep=getActive(); dep.categories.push({id:uid(),name:name.trim(),items:[]}); saveState(); renderAll();}
+
+function renderInfos(){
+  const dep=getActive(); const wrap=document.getElementById('infosContent');
+  if(!dep){wrap.innerHTML='<div class="empty">Crée ou sélectionne un départ pour ajouter les infos utiles.</div>'; return;}
+  const hasStay=stayIsComplete(dep);
+  wrap.innerHTML = `
+    <div class="hero"><div class="hero-line"><div><span class="eyebrow">Informations utiles</span><h2>${hasStay?escapeHTML(dep.stay.name||'Séjour renseigné'):'Séjour à compléter'}</h2><div class="meta">Adresse, téléphone, code d’arrivée et contacts au même endroit.</div></div><div class="big-icon">i</div></div>
+      <div class="info-quick">${dep.stay.phone?`<a class="btn" href="tel:${escapeHTML(dep.stay.phone)}">Appeler le séjour</a>`:''}${dep.stay.address?`<button class="btn secondary" onclick="openMap(${jsArg(dep.stay.address)})">Ouvrir l’adresse</button>`:''}${!dep.stay.phone&&!dep.stay.address?'<button class="btn" onclick="document.getElementById(\'stayDetails\').open=true;document.getElementById(\'stayDetails\').scrollIntoView({behavior:\'smooth\'})">Ajouter les informations</button>':''}</div>
+    </div>
+    <h2 class="section-title">Le séjour</h2>
+    <details class="premium-details" id="stayDetails" ${hasStay?'':'open'}><summary><span>${escapeHTML(dep.stay.name||'Adresse et arrivée')}</span><small>${dep.stay.address?'Renseigné':'À compléter'}</small></summary><div class="details-content"><div class="field-grid two">
+      <div><label>Nom du lieu</label><input value="${escapeHTML(dep.stay.name||'')}" oninput="updateStay('name',this.value)" placeholder="Camping, hôtel, gîte…"></div>
+      <div><label>Téléphone</label><input inputmode="tel" value="${escapeHTML(dep.stay.phone||'')}" oninput="updateStay('phone',this.value)" placeholder="Téléphone"></div>
+      <div class="wide"><label>Adresse</label><textarea oninput="updateStay('address',this.value)" placeholder="Adresse complète">${escapeHTML(dep.stay.address||'')}</textarea></div>
+      <div><label>Mail</label><input inputmode="email" value="${escapeHTML(dep.stay.email||'')}" oninput="updateStay('email',this.value)" placeholder="mail@exemple.fr"></div>
+      <div><label>Code ou heure d’arrivée</label><input value="${escapeHTML(dep.stay.code||'')}" oninput="updateStay('code',this.value)" placeholder="Code portail, horaire…"></div>
+      <div class="wide"><label>Note utile</label><textarea oninput="updateStay('notes',this.value)" placeholder="Emplacement, consignes…">${escapeHTML(dep.stay.notes||'')}</textarea></div>
+    </div><div class="contact-actions">${dep.stay.phone?`<a class="btn small secondary" href="tel:${escapeHTML(dep.stay.phone)}">Appeler</a>`:''}${dep.stay.email?`<a class="btn small secondary" href="mailto:${escapeHTML(dep.stay.email)}">Mail</a>`:''}${dep.stay.address?`<button class="btn small secondary" onclick="openMap(${jsArg(dep.stay.address)})">Adresse</button><button class="btn small secondary" onclick="copyText(${jsArg(dep.stay.address)})">Copier</button>`:''}</div></div></details>
+    <h2 class="section-title">Contacts utiles</h2>
+    <div class="grid">${dep.contacts.length?dep.contacts.map((c,idx)=>contactHTML(c,idx)).join(''):'<div class="empty">Aucun contact enregistré.</div>'}</div>
+    <details class="premium-details" style="margin-top:12px"><summary><span>＋ Ajouter un contact</span><small>Camping, garage, pharmacie…</small></summary><div class="details-content"><div class="field-grid two">
+      <div><label>Nom</label><input id="c-name" placeholder="Nom du contact"></div><div><label>Type</label><select id="c-type"><option>Fournisseur</option><option>Camping</option><option>Réparateur vélo</option><option>Garage</option><option>Pharmacie</option><option>Assurance</option><option>Famille</option><option>Autre</option></select></div>
+      <div class="wide"><label>Adresse</label><textarea id="c-address" placeholder="Adresse"></textarea></div><div><label>Téléphone</label><input id="c-phone" inputmode="tel" placeholder="Téléphone"></div><div><label>Mail</label><input id="c-email" inputmode="email" placeholder="Mail"></div><div><label>Site</label><input id="c-website" inputmode="url" placeholder="https://…"></div><div><label>Horaires</label><input id="c-hours" placeholder="Horaires"></div><div class="wide"><label>Notes</label><textarea id="c-notes" placeholder="Infos utiles…"></textarea></div>
+    </div><button class="btn full" style="margin-top:12px" onclick="addContact()">Ajouter le contact</button></div></details>
+    <details class="premium-details"><summary><span>Nom du voyage, note et résumé</span><small>Options secondaires</small></summary><div class="details-content"><div class="field-grid two"><div><label>Titre</label><input value="${escapeHTML(dep.title)}" oninput="updateField('title',this.value)"></div><div><label>Avec qui</label><input value="${escapeHTML(dep.with||'')}" oninput="updateField('with',this.value)"></div><div class="wide"><label>Note rapide</label><textarea oninput="updateField('notes',this.value)" placeholder="À garder en tête…">${escapeHTML(dep.notes||'')}</textarea></div></div><div class="actions three"><button class="btn secondary" onclick="copySummary()">Copier le résumé</button><button class="btn secondary" onclick="downloadPreparationICS()">Agenda préparation</button><button class="btn secondary" onclick="showScreen('route')">Dates et trajet</button></div></div></details>`;
+}
+function updateField(field,value){const dep=getActive(); if(dep){dep[field]=value; saveState(); renderTop();}}
+function updateStay(field,value){const dep=getActive(); if(dep){dep.stay[field]=value; saveState();}}
+function contactHTML(c,idx){return `<div class="card contact-card"><div class="row nowrap"><div><h4>${escapeHTML(c.name || 'Contact')}</h4><div class="mini">${escapeHTML(c.type || 'Contact')}</div></div><button class="btn small ghost right" onclick="deleteContact(${idx})">Supprimer</button></div>${c.address?`<p>📍 ${nl2br(c.address)}</p>`:''}${c.phone?`<p>☎️ ${escapeHTML(c.phone)}</p>`:''}${c.email?`<p>✉️ ${escapeHTML(c.email)}</p>`:''}${c.website?`<p>🌐 ${escapeHTML(c.website)}</p>`:''}${c.hours?`<p>🕒 ${escapeHTML(c.hours)}</p>`:''}${c.notes?`<p>${nl2br(c.notes)}</p>`:''}<div class="contact-actions">${c.phone?`<a class="btn small secondary" href="tel:${escapeHTML(c.phone)}">Appeler</a>`:''}${c.email?`<a class="btn small secondary" href="mailto:${escapeHTML(c.email)}">Mail</a>`:''}${c.address?`<button class="btn small secondary" onclick="openMap(${jsArg(c.address)})">Adresse</button>`:''}${c.website?`<a class="btn small secondary" href="${escapeHTML(c.website)}" target="_blank" rel="noopener">Site</a>`:''}</div></div>`;}
+function addContact(){const dep=getActive(); if(!dep) return; const c={id:uid(),name:val('c-name'),type:val('c-type'),address:val('c-address'),phone:val('c-phone'),email:val('c-email'),website:val('c-website'),hours:val('c-hours'),notes:val('c-notes')}; if(!c.name){toast('Nom du contact manquant'); return;} dep.contacts.push(c); saveState(); renderInfos(); toast('Contact ajouté');}
+function deleteContact(idx){const dep=getActive(); if(!dep) return; dep.contacts.splice(idx,1); saveState(); renderInfos();}
+function val(id){return (document.getElementById(id)?.value || '').trim();}
+function openMap(address){if(!address){toast('Adresse à compléter'); return;} window.open('https://maps.apple.com/?q='+encodeURIComponent(address),'_blank');}
+function copyText(text){if(!text){toast('Rien à copier'); return;} navigator.clipboard?.writeText(text).then(()=>toast('Copié')).catch(()=>toast('Copie impossible'));}
+
+function renderModels(){
+  document.getElementById('templatesList').innerHTML = templates.map(templateCardHTML).join('');
+  const deps = state.departures;
+  document.getElementById('departuresList').innerHTML = deps.length ? deps.map(dep=>{const s=stats(dep);const active=dep.id===state.activeId;return `<div class="card departure"><div class="icon">${escapeHTML(dep.icon||'🧭')}</div><div class="departure-main"><h4>${escapeHTML(dep.title)}</h4><div class="mini">${escapeHTML(dep.origin||'Départ')} → ${escapeHTML(dep.destination||'Destination')}<br>${dateRange(dep)}</div><div class="badges"><span class="badge">${s.pct}%</span>${active?'<span class="badge">ouvert</span>':''}</div></div><div class="row">${active?'<button class="btn small secondary" onclick="showScreen(\'home\')">Retour</button>':`<button class="btn small" onclick="selectDeparture('${dep.id}')">Ouvrir</button>`}<button class="btn small ghost" onclick="deleteDeparture('${dep.id}')">×</button></div></div>`}).join('') : '<div class="empty">Aucun départ enregistré.</div>';
+}
+function createDeparture(tid){const dep=makeDepartureFromTemplate(templateById(tid)); normalizeDeparture(dep); state.departures.unshift(dep); state.activeId=dep.id; saveState(); viewOnlyRemaining=true; editListMode=false; openCats=new Set(); renderAll(); showScreen('home'); toast('Départ créé');}
+function selectDeparture(id){state.activeId=id; saveState(); renderAll(); showScreen('home');}
+function deleteDeparture(id){if(!confirm('Supprimer ce départ ?')) return; state.departures=state.departures.filter(d=>d.id!==id); if(state.activeId===id) state.activeId=state.departures[0]?.id || null; saveState(); renderAll();}
+function resetApp(){if(!confirm('Effacer tous les départs ?')) return; state={departures:[],activeId:null}; saveState(); renderAll(); showScreen('home');}
+
+function openFinalCheck(){
+  const dep=getActive(); if(!dep){toast('Aucun départ ouvert'); return;}
+  let cat = dep.categories.find(c=>c.name==='Dernière vérification');
+  if(!cat){cat={id:uid(),name:'Dernière vérification',items:makeItems(finalCheck)};dep.categories.push(cat);saveState();}
+  document.getElementById('finalCheckContent').innerHTML = `<div class="checklist">${(cat.items||[]).map(i=>checkItemHTML(cat.id,i)).join('')}</div><div class="add-line"><input id="add-final" placeholder="Ajouter un point de dernière minute" onkeydown="if(event.key==='Enter') addFinalItem()"><button class="btn small" onclick="addFinalItem()">Ajouter</button></div><div class="actions"><button class="btn secondary" onclick="setCategory('${cat.id}',true); openFinalCheck();">Tout est prêt</button></div>`;
+  document.getElementById('finalModal').classList.add('show');
+}
+function closeFinalCheck(){document.getElementById('finalModal').classList.remove('show'); renderAll();}
+function addFinalItem(){const dep=getActive(); const cat=dep?.categories.find(c=>c.name==='Dernière vérification'); const input=document.getElementById('add-final'); const text=(input?.value||'').trim(); if(cat&&text){cat.items.push({id:uid(),text,done:false}); input.value=''; saveState(); openFinalCheck();}}
+
+function copySummary(){
+  const dep=getActive(); if(!dep) return;
+  const s=stats(dep);
+  const route=(dep.itinerary||[]).map((x,i)=>`${i+1}. ${x.from||'Départ'} → ${x.to||'Arrivée'} (${dateTimeLabel(x.startDate,x.startTime)})`).join('\n') || 'Aucune étape';
+  const txt = `Clair Départ — ${dep.title}\nDépart : ${dep.origin||'à compléter'} — ${dateTimeLabel(dep.start,dep.departureTime)}\nArrivée : ${dep.destination||'à compléter'} — ${dateTimeLabel(dep.end,dep.arrivalTime)}\nAvec : ${dep.with||'à compléter'}\nVélos / VAE emportés : ${dep.options?.bikes?'oui':'non'}\nPréparation : ${s.pct}% (${s.done}/${s.total})\n\nTrajet :\n${route}\n\nAdresse du séjour : ${dep.stay.address||'à compléter'}\nReste à préparer :\n${remainingItems(dep).map(r=>'- '+r.text+' ('+r.cat+')').join('\n') || '- Rien'}`;
+  navigator.clipboard?.writeText(txt).then(()=>toast('Résumé copié')).catch(()=>toast('Copie impossible'));
+}
+function buildChatPrompt(){
+  const dep=getActive(); if(!dep) return '';
+  const route=(dep.itinerary||[]).map((x,i)=>`${i+1}. ${x.from||'Départ'} → ${x.to||'Arrivée'} — ${dateTimeLabel(x.startDate,x.startTime)}${x.arrivalDate?` / arrivée ${dateTimeLabel(x.arrivalDate,x.arrivalTime)}`:''}`).join('\n') || 'Aucune étape';
+  const remaining=remainingItems(dep).map(r=>`- ${r.text} (${r.cat})`).join('\n') || '- Rien à préparer';
+  return `Bonjour Chat,\n\nJe prépare ce voyage dans Clair Départ :\n${dep.title}\nDépart : ${dep.origin||'à compléter'} — ${dateTimeLabel(dep.start,dep.departureTime)}\nArrivée : ${dep.destination||'à compléter'} — ${dateTimeLabel(dep.end,dep.arrivalTime)}\nAvec : ${dep.with||'à compléter'}\nVélos / VAE : ${dep.options?.bikes?'oui':'non'}\n\nTrajet :\n${route}\n\nCe qui reste à préparer :\n${remaining}\n\nAide-moi à vérifier simplement ce qui manque ou à organiser la prochaine étape, sans refaire ce qui est déjà prêt.`;
+}
+function fallbackCopy(text){const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();try{document.execCommand('copy');}catch(e){}area.remove();}
+function openChatAssistant(){
+  const prompt=buildChatPrompt(); if(!prompt){toast('Aucun départ ouvert');return;}
+  window.open('https://chatgpt.com/','_blank');
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(prompt).then(()=>toast('Message copié — collez-le dans Chat')).catch(()=>{fallbackCopy(prompt);toast('Message préparé pour Chat');});
+  else {fallbackCopy(prompt);toast('Message préparé pour Chat');}
+}
+function icsStamp(){return new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';}
+function icsText(s=''){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');}
+function dateOnlyICS(date){return String(date||'').replaceAll('-','');}
+function dateTimeICS(date,time){return dateOnlyICS(date)+'T'+String(time||'09:00').replace(':','')+'00';}
+function addDaysISO(date,days){const d=new Date(date+'T12:00:00'); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10);}
+function makeICSEvent({title,date,time='',endDate='',endTime='',description=''}){
+  if(!date) return '';
+  const common=`BEGIN:VEVENT\r\nUID:${uid()}@clair-depart\r\nDTSTAMP:${icsStamp()}\r\nSUMMARY:${icsText(title)}\r\nDESCRIPTION:${icsText(description)}\r\n`;
+  if(time){
+    const endD=endDate||date;
+    let endT=endTime||time;
+    if(endD===date && endT===time){const [h,m]=time.split(':').map(Number); const mins=h*60+m+30; endT=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
+    return common+`DTSTART:${dateTimeICS(date,time)}\r\nDTEND:${dateTimeICS(endD,endT)}\r\nEND:VEVENT`;
+  }
+  return common+`DTSTART;VALUE=DATE:${dateOnlyICS(date)}\r\nDTEND;VALUE=DATE:${dateOnlyICS(addDaysISO(endDate||date,1))}\r\nEND:VEVENT`;
+}
+function downloadPreparationICS(){
+  const dep=getActive(); if(!dep || !dep.start){toast('Date de départ manquante'); return;}
+  const base=new Date(dep.start+'T12:00:00');
+  const points=[{label:'J-7 Clair Départ',offset:-7},{label:'J-2 Clair Départ',offset:-2},{label:'Veille Clair Départ',offset:-1},{label:'Jour J Clair Départ',offset:0}];
+  const events=points.map(p=>{const d=new Date(base); d.setDate(d.getDate()+p.offset); return makeICSEvent({title:`${p.label} — ${dep.title}`,date:d.toISOString().slice(0,10),time:'09:00',endTime:'09:30',description:'Préparation Clair Départ.'});}).join('\r\n');
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Clair Depart//V4.5.2//FR\r\nCALSCALE:GREGORIAN\r\n${events}\r\nEND:VCALENDAR`;
+  downloadFile(`${safeFile(dep.title)}_preparation.ics`,ics,'text/calendar;charset=utf-8');
+}
+function downloadTripICS(){
+  const dep=getActive(); if(!dep || !dep.start){toast('Date de départ manquante'); return;}
+  const events=[];
+  events.push(makeICSEvent({title:`Départ — ${dep.title}`,date:dep.start,time:dep.departureTime,description:`Départ de ${dep.origin||'lieu à préciser'} vers ${dep.destination||'destination à préciser'}.`}));
+  (dep.itinerary||[]).forEach((s,i)=>events.push(makeICSEvent({title:`Étape ${i+1} — ${s.from||'Départ'} → ${s.to||'Arrivée'}`,date:s.startDate||dep.start,time:s.startTime,endDate:s.arrivalDate||s.startDate||dep.start,endTime:s.arrivalTime,description:[s.address,s.notes].filter(Boolean).join(' — ')})));
+  if(dep.end) events.push(makeICSEvent({title:`Arrivée — ${dep.title}`,date:dep.end,time:dep.arrivalTime,description:`Arrivée à ${dep.destination||'destination à préciser'}.`}));
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Clair Depart//V4.5.2//FR\r\nCALSCALE:GREGORIAN\r\n${events.filter(Boolean).join('\r\n')}\r\nEND:VCALENDAR`;
+  downloadFile(`${safeFile(dep.title)}_trajet.ics`,ics,'text/calendar;charset=utf-8');
+}
+function exportBackup(){downloadFile('clair_depart_sauvegarde.json',JSON.stringify(state,null,2),'application/json;charset=utf-8');}
+function importBackup(event){const f=event.target.files?.[0]; if(!f) return; const reader=new FileReader(); reader.onload=()=>{try{const obj=JSON.parse(reader.result); if(!Array.isArray(obj.departures)) throw new Error('format'); state=obj; state.departures.forEach(normalizeDeparture); saveState(); renderAll(); toast('Sauvegarde importée');}catch(e){toast('Fichier non reconnu');}}; reader.readAsText(f); event.target.value='';}
+function downloadFile(name,content,type){const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);}
+function safeFile(s){return (s||'clair_depart').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'') || 'clair_depart';}
+
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
